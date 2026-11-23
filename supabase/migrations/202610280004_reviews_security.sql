@@ -34,8 +34,8 @@ begin
 
   return jsonb_build_object(
     'reviews_visible', coalesce(settings_row.reviews_visible, true),
-    'footer_copyright_en', coalesce(settings_row.footer_copyright_en, '© 2026 Sweezypop. All rights reserved.'),
-    'footer_copyright_de', coalesce(settings_row.footer_copyright_de, '© 2026 Sweezypop. Alle Rechte vorbehalten.'),
+    'footer_copyright_en', coalesce(settings_row.footer_copyright_en, '© 2026 Bahloul Grill. All rights reserved.'),
+    'footer_copyright_de', coalesce(settings_row.footer_copyright_de, '© 2026 Bahloul Grill. Alle Rechte vorbehalten.'),
     'reviews', reviews
   );
 end;

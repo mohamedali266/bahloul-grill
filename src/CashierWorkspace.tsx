@@ -110,7 +110,7 @@ export function CashierWorkspace(props: {
           const first=freshReady[0];
           void navigator.serviceWorker.ready.then(registration=>registration.showNotification(
             locale==='de'?`Bestellung #${first.orderNumber} ist fertig`:`Order #${first.orderNumber} is ready`,
-            { body:first.customerName, icon:appIconUrl||'/brand/sweezypop-app-icon-v2-192.png', badge:'/brand/sweezypop-app-icon-v2-192.png', tag:`cashier-ready-${first.id}` },
+            { body:first.customerName, icon:appIconUrl||'/brand/bahloul-grill-icon-192.png', badge:'/brand/bahloul-grill-icon-192.png', tag:`cashier-ready-${first.id}` },
           ));
         }
       }

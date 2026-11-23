@@ -1,3 +1,4 @@
+import { catalogOnly } from './features';
 import type { AppUser, CartLine, CashierShift, CashierSummary, CashTransfer, Category, CustomerReview, Locale, ManagedReview, MenuItem, MenuLayout, OpeningHour, Order, ProductSize, SharedOptionGroup, SocialLink, StaffBoardOrder, StaffDirectoryEntry, StaffGuide, StaffGuideInput, StaffShift, ThemeSettings } from './types';
 import { isSupabaseConfigured, supabase } from './supabase';
 
@@ -12,7 +13,7 @@ export interface RemoteState {
   layout: MenuLayout;
 }
 
-const restaurantSlug = import.meta.env.VITE_RESTAURANT_SLUG || 'sweezypop';
+const restaurantSlug = import.meta.env.VITE_RESTAURANT_SLUG || 'bahloul-grill';
 
 export function normalizeProductSizes(value: unknown): ProductSize[] {
   if (!Array.isArray(value)) return [];
@@ -480,7 +481,7 @@ export async function loadPrivateRemoteState(restaurantId: string) {
   if (!profile?.active || profile.must_change_password || profile.restaurant_id !== restaurantId) return { orders: [], users: [] };
 
   const [ordersResult, usersResult] = await Promise.all([
-    supabase.from('orders').select('id,order_number,source,customer_name,notes,total,status,created_at,order_lines(*)').eq('restaurant_id', restaurantId).order('created_at', { ascending: false }).limit(50),
+    catalogOnly ? Promise.resolve({ data: [], error: null }) : supabase.from('orders').select('id,order_number,source,customer_name,notes,total,status,created_at,order_lines(*)').eq('restaurant_id', restaurantId).order('created_at', { ascending: false }).limit(50),
     profile.role === 'admin' ? supabase.from('profiles').select('*').eq('restaurant_id', restaurantId).order('created_at') : Promise.resolve({ data: [], error: null }),
   ]);
   if (ordersResult.error) throw ordersResult.error;
@@ -509,11 +510,11 @@ function catalogRows(state: RemoteState, restaurantId: string): Record<string, R
     menu_items: state.items.map(i => ({ id:i.id, restaurant_id:restaurantId, category_id:i.categoryId, name_en:i.name.en, name_de:i.name.de,
       description_en:i.description.en, description_de:i.description.de, price:i.price, badge_en:i.badge?.en || null, badge_de:i.badge?.de || null,
       image_style:i.imageStyle, image_url:i.imageUrl || null, available:i.available, sort_order:i.sortOrder, included_item_ids:i.includedItemIds || [], sizes:i.sizes||[], option_group_ids:i.optionGroupIds||[],
-      prep_station:i.preparation?.station || 'kitchen', prep_minutes:i.preparation?.estimatedMinutes || 0,
+      ...(!catalogOnly && { prep_station:i.preparation?.station || 'kitchen', prep_minutes:i.preparation?.estimatedMinutes || 0,
       prep_ingredients_en:i.preparation?.ingredients.en || [], prep_ingredients_de:i.preparation?.ingredients.de || [],
       prep_tools_en:i.preparation?.tools.en || [], prep_tools_de:i.preparation?.tools.de || [],
       prep_steps_en:i.preparation?.steps.en || [], prep_steps_de:i.preparation?.steps.de || [],
-      prep_warning_en:i.preparation?.warning.en || '', prep_warning_de:i.preparation?.warning.de || '' })),
+      prep_warning_en:i.preparation?.warning.en || '', prep_warning_de:i.preparation?.warning.de || '' }) })),
     opening_hours: state.hours.map((h,index) => ({ id:appId('hour',h.day), restaurant_id:restaurantId, day:h.day, open_time:h.open, close_time:h.close, enabled:h.enabled, sort_order:index+1 })),
     product_option_groups:state.optionGroups.map(group=>({id:group.id,restaurant_id:restaurantId,name_en:group.name.en,name_de:group.name.de,mode:group.mode,required:group.required,min_select:group.min,max_select:group.max,options:group.options,linked_category_ids:group.linkedCategoryIds,linked_item_ids:group.linkedItemIds,active:group.active,sort_order:group.sortOrder})),
   };
@@ -585,7 +586,7 @@ export interface OrderInput {
 }
 
 function getOrderClientToken() {
-  const storageKey = 'sweezypop-order-client';
+  const storageKey = 'bahloul-grill-order-client';
   try {
     const existing = window.localStorage.getItem(storageKey);
     if (existing) return existing;

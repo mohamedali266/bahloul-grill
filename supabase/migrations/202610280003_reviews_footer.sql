@@ -10,8 +10,8 @@ create index if not exists order_feedback_public_idx
 create table if not exists public.restaurant_content_settings (
   restaurant_id text primary key references public.restaurants(id) on delete cascade,
   reviews_visible boolean not null default true,
-  footer_copyright_en text not null default '© 2026 Sweezypop. All rights reserved.',
-  footer_copyright_de text not null default '© 2026 Sweezypop. Alle Rechte vorbehalten.',
+  footer_copyright_en text not null default '© 2026 Bahloul Grill. All rights reserved.',
+  footer_copyright_de text not null default '© 2026 Bahloul Grill. Alle Rechte vorbehalten.',
   updated_at timestamptz not null default now(),
   constraint footer_copyright_en_length check (char_length(footer_copyright_en) between 1 and 300),
   constraint footer_copyright_de_length check (char_length(footer_copyright_de) between 1 and 300)
@@ -99,8 +99,8 @@ begin
 
   return jsonb_build_object(
     'reviews_visible', coalesce(settings_row.reviews_visible, true),
-    'footer_copyright_en', coalesce(settings_row.footer_copyright_en, '© 2026 Sweezypop. All rights reserved.'),
-    'footer_copyright_de', coalesce(settings_row.footer_copyright_de, '© 2026 Sweezypop. Alle Rechte vorbehalten.'),
+    'footer_copyright_en', coalesce(settings_row.footer_copyright_en, '© 2026 Bahloul Grill. All rights reserved.'),
+    'footer_copyright_de', coalesce(settings_row.footer_copyright_de, '© 2026 Bahloul Grill. Alle Rechte vorbehalten.'),
     'reviews', reviews
   );
 end;

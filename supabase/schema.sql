@@ -9,10 +9,10 @@ create table if not exists restaurants (
   app_icon_url text,
   favicon_url text,
   menu_url text,
-  primary_color text default '#ff7eb6',
-  accent_color text default '#20c7b5',
-  lavender_color text default '#b9a4ff',
-  background_color text default '#fff7fb',
+  primary_color text default '#a43221',
+  accent_color text default '#dc8a35',
+  lavender_color text default '#e7bd84',
+  background_color text default '#fff6e9',
   surface_color text default '#ffffff',
   text_color text default '#211b33',
   muted_text_color text default '#756a80',
@@ -208,8 +208,8 @@ create table if not exists order_feedback (
 create table if not exists restaurant_content_settings (
   restaurant_id text primary key references restaurants(id) on delete cascade,
   reviews_visible boolean not null default true,
-  footer_copyright_en text not null default '© 2026 Sweezypop. All rights reserved.',
-  footer_copyright_de text not null default '© 2026 Sweezypop. Alle Rechte vorbehalten.',
+  footer_copyright_en text not null default '© 2026 Bahloul Grill. All rights reserved.',
+  footer_copyright_de text not null default '© 2026 Bahloul Grill. Alle Rechte vorbehalten.',
   updated_at timestamptz not null default now(),
   constraint footer_copyright_en_length check (char_length(footer_copyright_en) between 1 and 300),
   constraint footer_copyright_de_length check (char_length(footer_copyright_de) between 1 and 300)
@@ -374,9 +374,9 @@ insert into restaurants (
   logo_text,
   menu_url
 ) values (
-  'sweezypop',
-  'Sweezypop',
-  'sweezypop',
-  'Sweezypop',
-  'https://sweezypop.vercel.app'
+  'bahloul-grill',
+  'Bahloul Grill',
+  'bahloul-grill',
+  'Bahloul Grill',
+  null
 ) on conflict (id) do nothing;

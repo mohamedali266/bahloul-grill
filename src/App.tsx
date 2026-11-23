@@ -1,3 +1,4 @@
+import { catalogOnly } from './features';
 import { Component, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, DragEvent, ErrorInfo, FormEvent, PointerEvent as ReactPointerEvent, ReactNode, SyntheticEvent } from 'react';
 import { createPortal } from 'react-dom';
@@ -93,29 +94,21 @@ type BeforeInstallPromptEvent = Event & {
 };
 
 const currency = euro;
-const vapidPublicKey = 'BDe3QvPdBZho8ZTk-7kai0luVGllvaZ-cicmALSi052rBa_8BBT4PbCZOiTvkzT30l0AqNDPsQdpphs9zDq3Ox4';
-const brandLogoUrl = '/brand/sweezypop-logo-3d-v3.png';
-const loaderLogoUrl = '/brand/sweezypop-loader-v2.webp';
-const brandAppIcon512Url = '/brand/sweezypop-app-icon-v2-512.png';
-const brandAppIcon192Url = '/brand/sweezypop-app-icon-v2-192.png';
-const brandFaviconUrl = '/brand/sweezypop-app-icon-v2-64.png';
-const productionBrandAssets = {
-  logo: 'https://sweezypop-1.vercel.app/brand/sweezypop-logo-3d-v3.png?v=header-safe-v3',
-  appIcon: 'https://sweezypop-1.vercel.app/brand/sweezypop-app-icon-v2-512.png?v=fa38cf6',
-  favicon: 'https://sweezypop-1.vercel.app/brand/sweezypop-app-icon-v2-64.png?v=fa38cf6',
-} as const;
-const replacedBrandAssets = {
-  logo: 'https://kedrciyshstlsrkepnav.supabase.co/storage/v1/object/public/brand-assets/sweezypop/website?v=1793923507861',
-  appIcon: 'https://kedrciyshstlsrkepnav.supabase.co/storage/v1/object/public/brand-assets/sweezypop/app?v=1793923512968',
-  favicon: 'https://kedrciyshstlsrkepnav.supabase.co/storage/v1/object/public/brand-assets/sweezypop/favicon?v=1793923517609',
-} as const;
+const vapidPublicKey = import.meta.env.VITE_VAPID_PUBLIC_KEY;
+const brandLogoUrl = '/brand/bahloul-grill-logo.png';
+const loaderLogoUrl = '/brand/bahloul-grill-logo.png';
+const brandAppIcon512Url = '/brand/bahloul-grill-icon-512.png';
+const brandAppIcon192Url = '/brand/bahloul-grill-icon-192.png';
+const brandFaviconUrl = '/brand/bahloul-grill-icon-64.png';
 function applicationServerKey(value: string) {
   const padding = '='.repeat((4 - value.length % 4) % 4);
   const decoded = atob((value + padding).replace(/-/g, '+').replace(/_/g, '/'));
   return Uint8Array.from(decoded, character => character.charCodeAt(0));
 }
 const isOfferItem = (item: MenuItem) => item.categoryId === 'offers' || Boolean(item.includedItemIds?.length);
-const isAllowedImageUrl = (value: string) => !value || (value.length <= 2048 && /^https:\/\/[^\s]+$/i.test(value));
+const isAllowedImageUrl = (value: string) => !value || (value.length <= 2048 && (
+  /^https:\/\/[^\s]+$/i.test(value) || /^\/menu-images\/[a-z0-9/_-]+\.(jpg|jpeg|png|webp)$/i.test(value)
+));
 const hideBrokenMenuImage = (event: SyntheticEvent<HTMLImageElement>) => {
   event.currentTarget.hidden = true;
   event.currentTarget.closest('.food-art')?.classList.remove('has-image');
@@ -151,18 +144,18 @@ function whatsappNumber(countryCode: string, phoneNumber: string) {
 }
 
 const storageKeys = {
-  layout: 'sweezypop.layout',
-  items: 'sweezypop.items',
-  categories: 'sweezypop.categories',
-  optionGroups: 'sweezypop.optionGroups',
-  orders: 'sweezypop.orders',
-  users: 'sweezypop.users',
-  theme: 'sweezypop.theme',
-  hours: 'sweezypop.hours',
-  dashboardView: 'sweezypop.dashboardView',
-  pwaInstallDismissed: 'sweezypop.pwaInstallDismissed.v2',
-  menuPwaInstallDismissed: 'sweezypop.menuPwaInstallDismissed.v1',
-  activeOrder: 'sweezypop.activeOrder.v1',
+  layout: 'bahloul-grill.layout',
+  items: 'bahloul-grill.printed-menu.v1.items',
+  categories: 'bahloul-grill.printed-menu.v1.categories',
+  optionGroups: 'bahloul-grill.optionGroups',
+  orders: 'bahloul-grill.orders',
+  users: 'bahloul-grill.users',
+  theme: 'bahloul-grill.theme',
+  hours: 'bahloul-grill.hours',
+  dashboardView: 'bahloul-grill.dashboardView',
+  pwaInstallDismissed: 'bahloul-grill.pwaInstallDismissed.v2',
+  menuPwaInstallDismissed: 'bahloul-grill.menuPwaInstallDismissed.v1',
+  activeOrder: 'bahloul-grill.activeOrder.v1',
 } as const;
 
 function loadStored<T>(key: string, fallback: T): T {
@@ -203,9 +196,9 @@ function normalizeLayout(value: unknown): MenuLayout {
 
 function normalizeThemeSettings(value: unknown): ThemeSettings {
   const theme = value && typeof value === 'object' ? (value as Partial<ThemeSettings>) : {};
-  const logoUrl = theme.logoUrl === replacedBrandAssets.logo ? productionBrandAssets.logo : theme.logoUrl || '';
-  const appIconUrl = theme.appIconUrl === replacedBrandAssets.appIcon ? productionBrandAssets.appIcon : theme.appIconUrl || '';
-  const faviconUrl = theme.faviconUrl === replacedBrandAssets.favicon ? productionBrandAssets.favicon : theme.faviconUrl || '';
+  const logoUrl = theme.logoUrl || '';
+  const appIconUrl = theme.appIconUrl || '';
+  const faviconUrl = theme.faviconUrl || '';
   return {
     ...defaultTheme,
     ...theme,
@@ -331,20 +324,42 @@ async function readMenuRowsFromWorkbook(file: File) {
 }
 
 function AppContent() {
-  const [view, setView] = useState<View>('menu');
+  const [requestedView, setView] = useState<View>('menu');
+  const view = catalogOnly && (requestedView === 'staff' || requestedView === 'cashier') ? 'menu' : requestedView;
   const [showLoader, setShowLoader] = useState(true);
-  const [locale, setLocale] = useState<Locale>(() => loadStored<unknown>('sweezypop.locale', 'de') === 'en' ? 'en' : 'de');
+  const [locale, setLocale] = useState<Locale>(() => loadStored<unknown>('bahloul-grill.locale', 'de') === 'en' ? 'en' : 'de');
   useEffect(() => {
     document.documentElement.lang = locale;
     try {
-      saveStored('sweezypop.locale', locale);
+      saveStored('bahloul-grill.locale', locale);
     } catch {
       // Language switching remains available when browser storage is disabled.
     }
   }, [locale]);
   const [layout, setLayout] = useState<MenuLayout>(() => normalizeLayout(loadStored(storageKeys.layout, 'grid')));
-  const [items, setItems] = useState<MenuItem[]>(() => safeArray(loadStored(storageKeys.items, []), []));
-  const [categories, setCategories] = useState<Category[]>(() => safeArray(loadStored(storageKeys.categories, []), []));
+  const [items, setItems] = useState<MenuItem[]>(() => {
+    const fallback = isSupabaseConfigured ? [] : seedItems;
+    const stored = safeArray(loadStored(storageKeys.items, fallback), fallback);
+    return (stored.length ? stored : fallback).map((item) => {
+      const source = seedItems.find((seed) => seed.id === item.id);
+      if (isSupabaseConfigured || !source) return item;
+      return {
+        ...item,
+        imageUrl: item.imageUrl || source.imageUrl,
+        name: { ...item.name, en: item.name.en === source.name.de ? source.name.en : item.name.en },
+        description: { ...item.description, en: item.description.en === source.description.de ? source.description.en : item.description.en },
+      };
+    });
+  });
+  const [categories, setCategories] = useState<Category[]>(() => {
+    const fallback = isSupabaseConfigured ? [] : seedCategories;
+    const stored = safeArray(loadStored(storageKeys.categories, fallback), fallback);
+    return (stored.length ? stored : fallback).map((category) => {
+      const source = seedCategories.find((seed) => seed.id === category.id);
+      if (isSupabaseConfigured || !source || category.name.en !== source.name.de) return category;
+      return { ...category, name: { ...category.name, en: source.name.en } };
+    });
+  });
   const [optionGroups, setOptionGroups] = useState<SharedOptionGroup[]>(() => safeArray(loadStored(storageKeys.optionGroups, []), []));
   const [orders, setOrders] = useState<Order[]>([]);
   const [users, setUsers] = useState<AppUser[]>([]);
@@ -362,7 +377,7 @@ function AppContent() {
   const [notificationsEnabled, setNotificationsEnabled] = useState(() => 'Notification' in window && Notification.permission === 'granted');
   const [notificationPromptDismissed, setNotificationPromptDismissed] = useState(() => {
     if (!('Notification' in window) || Notification.permission !== 'default') return true;
-    try { return sessionStorage.getItem('sweezypop.notificationPromptHandled') === '1'; } catch { return false; }
+    try { return sessionStorage.getItem('bahloul-grill.notificationPromptHandled') === '1'; } catch { return false; }
   });
   const [notificationPromptBusy, setNotificationPromptBusy] = useState(false);
   const [remoteReady, setRemoteReady] = useState(!isSupabaseConfigured);
@@ -427,7 +442,7 @@ function AppContent() {
   const enableOrderNotifications = async () => {
     if (notificationPromptBusy) return;
     setNotificationPromptDismissed(true);
-    try { sessionStorage.setItem('sweezypop.notificationPromptHandled', '1'); } catch { /* Session storage can be unavailable in private browsing. */ }
+    try { sessionStorage.setItem('bahloul-grill.notificationPromptHandled', '1'); } catch { /* Session storage can be unavailable in private browsing. */ }
     setNotificationPromptBusy(true);
     try {
       let audioReady = false;
@@ -443,7 +458,7 @@ function AppContent() {
         browserNotificationsReady = (await Notification.requestPermission()) === 'granted';
       }
       let pushReady = false;
-      if (browserNotificationsReady && 'serviceWorker' in navigator && 'PushManager' in window) {
+      if (vapidPublicKey && browserNotificationsReady && 'serviceWorker' in navigator && 'PushManager' in window) {
         const registration = await navigator.serviceWorker.ready;
         const existing = await registration.pushManager.getSubscription();
         const subscription = existing || await registration.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:applicationServerKey(vapidPublicKey) });
@@ -494,6 +509,8 @@ function AppContent() {
     setLayout(normalizeLayout(remoteState.layout));
   };
 
+  const workspaceEnabled = (role: UserRole) => !catalogOnly || role === 'admin' || role === 'owner';
+
   const restoreDashboardSession = async () => {
     if (!isSupabaseConfigured || !supabase) return;
     const { data: sessionResult } = await supabase.auth.getSession();
@@ -507,7 +524,7 @@ function AppContent() {
       .eq('active', true)
       .maybeSingle();
 
-    if (profileError || !profile) return;
+    if (profileError || !profile || !workspaceEnabled(profile.role)) return;
 
     const remoteState = await loadRemoteState({ categories, items, optionGroups, orders, users, theme: normalizeThemeSettings(theme), hours, layout });
     if (remoteState) applyRemoteState(remoteState);
@@ -588,7 +605,7 @@ function AppContent() {
       setInstallPrompt(null);
     };
 
-    const deferred = (window as Window & { __sweezypopInstallPrompt?: BeforeInstallPromptEvent }).__sweezypopInstallPrompt;
+    const deferred = (window as Window & { __bahloulGrillInstallPrompt?: BeforeInstallPromptEvent }).__bahloulGrillInstallPrompt;
     if (deferred) onBeforeInstallPrompt(deferred);
     window.addEventListener('beforeinstallprompt', onBeforeInstallPrompt);
     window.addEventListener('appinstalled', onInstalled);
@@ -736,6 +753,7 @@ function AppContent() {
 
   useEffect(() => {
     trackedOrderRef.current = trackedOrder;
+    if (catalogOnly) return;
     if (trackedOrder) saveStored(storageKeys.activeOrder, trackedOrder);
     else window.localStorage.removeItem(storageKeys.activeOrder);
   }, [trackedOrder]);
@@ -743,7 +761,7 @@ function AppContent() {
   useEffect(() => {
     const orderId = trackedOrder?.id;
     const trackingToken = trackedOrder?.trackingToken;
-    if (!orderId || !trackingToken || view !== 'menu') return;
+    if (catalogOnly || !orderId || !trackingToken || view !== 'menu') return;
     let stopped = false;
     let failures = 0;
     let timer = 0;
@@ -871,7 +889,7 @@ function AppContent() {
   };
 
   useEffect(() => {
-    if (!remoteReady || !isSupabaseConfigured || authRole === 'staff') return;
+    if (!remoteReady || !isSupabaseConfigured || authRole === 'staff' || (catalogOnly && authRole)) return;
     let stopped = false;
     let busy = false;
     let lastRefreshAt = Date.now();
@@ -910,7 +928,7 @@ function AppContent() {
   }, [authProfile, authRole, remoteReady]);
 
   const addToCart = (item: MenuItem, selections: ProductSelection[] = []) => {
-    if (!canOrder(item, items)) return;
+    if (catalogOnly || !canOrder(item, items)) return;
     const key = cartLineKey(item.id,selections);
     const configuredItem = configuredCartItem(item,selections);
     setCart((current) => {
@@ -935,6 +953,7 @@ function AppContent() {
   };
 
   const submitOrder = async (payload: { notes: string }) => {
+    if (catalogOnly) throw new Error('Ordering is disabled.');
     if (!cart.length || orderInFlight.current) throw new Error('Bitte warten.');
     const fingerprint = JSON.stringify({ ...payload, lines:cart.map(l => [l.item.id,l.quantity,l.selections]) });
     if (requestAttempt.current?.fingerprint !== fingerprint) requestAttempt.current = { fingerprint, key:crypto.randomUUID() };
@@ -974,6 +993,10 @@ function AppContent() {
         .maybeSingle();
 
       if (profileError) return `${t(locale, 'loginNoProfile')} (${profileError.message})`;
+      if (profile && !workspaceEnabled(profile.role)) {
+        await supabase.auth.signOut();
+        return t(locale, 'loginNoProfile');
+      }
       if (!profile) return `${t(locale, 'loginNoProfile')} User id: ${data.user.id}`;
       const remoteState = await loadRemoteState({ categories, items, optionGroups, orders, users, theme: normalizeThemeSettings(theme), hours, layout });
       if (remoteState) {
@@ -1043,7 +1066,7 @@ function AppContent() {
     >
       {showLoader && (
         <LoaderScreen
-          ready={remoteReady && items.length > 0 && categories.length > 0}
+          ready={remoteReady}
           onComplete={() => setShowLoader(false)}
         />
       )}
@@ -1119,7 +1142,7 @@ function AppContent() {
       ) : view === 'login' || !authRole ? (
         <LoginPage locale={locale} theme={theme} onLogin={handleLogin} />
       ) : view === 'password-change' ? (
-        <PasswordChangePage locale={locale} theme={theme} onComplete={() => setView(authRole)} onLogout={handleLogout} />
+        <PasswordChangePage locale={locale} theme={theme} onComplete={() => void restoreDashboardSession()} onLogout={handleLogout} />
       ) : (
         <Dashboard
           mode={view === 'admin' ? 'admin' : 'owner'}
@@ -1158,7 +1181,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: bo
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('Sweezypop render guard caught an error.', error, info);
+    console.error('Bahloul Grill render guard caught an error.', error, info);
   }
 
   render() {
@@ -1166,7 +1189,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: bo
       return (
         <main className="app-fallback" role="alert">
           <BrandMark theme={defaultTheme} />
-          <h1>Sweezypop</h1>
+          <h1>Bahloul Grill</h1>
           <p>The menu could not render with the current browser data. Refreshing usually restores the latest safe version.</p>
           <button
             className="primary-action"
@@ -1227,11 +1250,11 @@ function LoaderScreen({ ready, onComplete }: { ready: boolean; onComplete: () =>
   }, []);
 
   return (
-    <div className={`app-loader${leaving ? ' is-leaving' : ''}`} role="status" aria-label="Loading Sweezypop">
+    <div className={`app-loader${leaving ? ' is-leaving' : ''}`} role="status" aria-label="Loading Bahloul Grill">
       <div className="app-loader-logo">
         <img
           src={loaderLogoUrl}
-          alt="Sweezy pop"
+          alt="Bahloul Grill"
           onLoad={() => {
             logoLoadedAt.current = performance.now();
             setLogoLoaded(true);
@@ -1497,7 +1520,7 @@ function MenuPage(props: {
   const requestAdd = (item:MenuItem) => activeOptionGroups(item).length ? setConfiguringItem(item) : props.addToCart(item);
   const filtered = useMemo(() => {
     return props.items
-      .filter((item) => canOrder(item, props.items))
+      .filter((item) => catalogOnly ? item.available : canOrder(item, props.items))
       .filter((item) => props.activeCategory === 'all' || item.categoryId === props.activeCategory)
       .filter((item) => `${item.name[props.locale]} ${item.description[props.locale]}`.toLowerCase().includes(props.query.toLowerCase()))
       .sort((a, b) => a.sortOrder - b.sortOrder);
@@ -1539,14 +1562,14 @@ function MenuPage(props: {
         <div className="hero-controls">
           <span className="eyebrow">{today ? `${props.locale === 'de' ? 'Heute' : 'Today'} ${today.open}–${today.close}` : props.locale === 'de' ? 'Heute geschlossen' : 'Closed today'}</span>
           <a href="#menu-list" className="primary-action">
-            {t(props.locale, 'orderNow')}
+            {catalogOnly ? (props.locale === 'de' ? 'Speisekarte ansehen' : 'View menu') : t(props.locale, 'orderNow')}
           </a>
         </div>
       </section>
 
       <ContactStrip locale={props.locale} theme={props.theme} />
 
-      {!props.notificationsEnabled && !props.notificationPromptDismissed && !props.trackedOrder && (
+      {!catalogOnly && !props.notificationsEnabled && !props.notificationPromptDismissed && !props.trackedOrder && (
         <section className="menu-notification-prompt" role="status">
           <div><strong>{props.locale === 'de' ? 'Bestellstatus nicht verpassen' : 'Never miss an order update'}</strong><span>{props.locale === 'de' ? 'Aktiviere Benachrichtigungen für Statusänderungen, auch wenn die App im Hintergrund ist.' : 'Enable notifications for status changes, including while the app is in the background.'}</span></div>
           <button type="button" disabled={props.notificationPromptBusy} onClick={props.enableOrderNotifications}>{props.notificationPromptBusy ? (props.locale === 'de' ? 'Wird aktiviert …' : 'Enabling …') : (props.locale === 'de' ? 'Aktivieren' : 'Enable')}</button>
@@ -1574,25 +1597,25 @@ function MenuPage(props: {
           ))}
       </section>
 
-      {showFeaturedOffers && <FeaturedOffers offers={featuredOffers} items={props.items} locale={props.locale} onAdd={requestAdd} />}
+      {showFeaturedOffers && <FeaturedOffers offers={featuredOffers} items={props.items} locale={props.locale} onAdd={catalogOnly ? undefined : requestAdd} />}
 
       <div className="menu-content single-column">
         <section id="menu-list" className={`items ${props.layout}`}>
           {visibleMenuItems.map((item) => (
-            <MenuCard key={item.id} item={item} locale={props.locale} layout={props.layout} onAdd={requestAdd} />
+            <MenuCard key={item.id} item={item} locale={props.locale} layout={props.layout} onAdd={catalogOnly ? undefined : requestAdd} />
           ))}
         </section>
       </div>
       <ReviewsShowcase locale={props.locale} visible={props.theme.reviewsVisible} />
       <MenuFooter locale={props.locale} copyright={props.theme.footerCopyright} />
-      <CartPanel
+      {!catalogOnly && <CartPanel
         locale={props.locale}
         cart={props.cart}
         updateCartQuantity={props.updateCartQuantity}
         removeCartLine={props.removeCartLine}
         submitOrder={props.submitOrder}
-      />
-      {props.trackedOrder && props.cart.length === 0 && (
+      />}
+      {!catalogOnly && props.trackedOrder && props.cart.length === 0 && (
         <OrderJourney
           locale={props.locale}
           order={props.trackedOrder}
@@ -1608,7 +1631,7 @@ function MenuPage(props: {
           onDismiss={props.dismissTrackedOrder}
         />
       )}
-      {configuringItem && <ProductOptionsDialog item={configuringItem} locale={props.locale} onClose={() => setConfiguringItem(null)} onConfirm={(selections) => { props.addToCart(configuringItem,selections); setConfiguringItem(null); }} />}
+      {!catalogOnly && configuringItem && <ProductOptionsDialog item={configuringItem} locale={props.locale} onClose={() => setConfiguringItem(null)} onConfirm={(selections) => { props.addToCart(configuringItem,selections); setConfiguringItem(null); }} />}
     </main>
   );
 }
@@ -1690,7 +1713,7 @@ function SocialLinksModal({ locale, links, onClose }: { locale: Locale; links: S
   );
 }
 
-function FeaturedOffers({ offers, items, locale, onAdd }: { offers: MenuItem[]; items: MenuItem[]; locale: Locale; onAdd: (item: MenuItem) => void }) {
+function FeaturedOffers({ offers, items, locale, onAdd }: { offers: MenuItem[]; items: MenuItem[]; locale: Locale; onAdd?: (item: MenuItem) => void }) {
   const [selectedOffer, setSelectedOffer] = useState<MenuItem | null>(null);
   const offersTrackRef = useRef<HTMLDivElement>(null);
   const dragStateRef = useRef({ pointerId: -1, startX: 0, startScrollLeft: 0, moved: false });
@@ -1800,7 +1823,7 @@ function OfferDetailsModal({
   offer: MenuItem;
   items: MenuItem[];
   locale: Locale;
-  onAdd: (item: MenuItem) => void;
+  onAdd?: (item: MenuItem) => void;
   onClose: () => void;
 }) {
   const includedItems = (offer.includedItemIds || [])
@@ -1843,9 +1866,9 @@ function OfferDetailsModal({
           </div>
           <div className="offer-detail-footer">
             <strong>{currency.format(offer.price)}</strong>
-            <button type="button" className="primary-action" onClick={() => onAdd(offer)}>
+            {onAdd && <button type="button" className="primary-action" onClick={() => onAdd(offer)}>
               <Plus size={18} /> {t(locale, 'addToCart')}
-            </button>
+            </button>}
           </div>
         </div>
       </article>
@@ -1853,8 +1876,8 @@ function OfferDetailsModal({
   );
 }
 
-function MenuCard({ item, locale, layout, onAdd }: { item: MenuItem; locale: Locale; layout: MenuLayout; onAdd: (item: MenuItem) => void }) {
-  const customizable=activeOptionGroups(item).length>0;
+function MenuCard({ item, locale, layout, onAdd }: { item: MenuItem; locale: Locale; layout: MenuLayout; onAdd?: (item: MenuItem) => void }) {
+  const customizable = Boolean(onAdd) && activeOptionGroups(item).length > 0;
   return (
     <article className={`menu-card ${layout}`}>
       <div className={`food-art ${item.imageStyle} ${item.imageUrl ? 'has-image' : ''}`}>
@@ -1866,9 +1889,9 @@ function MenuCard({ item, locale, layout, onAdd }: { item: MenuItem; locale: Loc
         <p>{itemDescription(item, locale)}</p>
         <div className="card-footer">
           <strong>{customizable && <small>{locale === 'de' ? 'Ab ' : 'From '}</small>}{currency.format(item.price)}</strong>
-          <button aria-label={`${t(locale, 'addToCart')} ${item.name[locale]}`} onClick={() => onAdd(item)}>
+          {onAdd && <button aria-label={`${t(locale, 'addToCart')} ${item.name[locale]}`} onClick={() => onAdd(item)}>
             {customizable ? <ChevronRight size={18} /> : <Plus size={18} />}
-          </button>
+          </button>}
         </div>
       </div>
     </article>
@@ -2008,12 +2031,15 @@ function Dashboard(props: {
   const todaysOrders = todayOrders(props.orders);
   const revenue = todaysOrders.reduce((sum, order) => sum + order.total, 0);
   const [qrDataUrl, setQrDataUrl] = useState('');
-  const [activeSection, setActiveSection] = useState<DashboardSection>('overview');
+  const [selectedSection, setActiveSection] = useState<DashboardSection>(catalogOnly ? 'items' : 'overview');
+  const catalogSections: DashboardSection[] = props.mode === 'admin' ? ['items', 'categories', 'users', 'footer'] : ['items', 'categories'];
+  const activeSection = catalogOnly && !catalogSections.includes(selectedSection) ? 'items' : selectedSection;
   const [sidebarExpanded, setSidebarExpanded] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [draggedCategoryId, setDraggedCategoryId] = useState<string | null>(null);
 
   useEffect(() => {
+    if (catalogOnly) return;
     QRCode.toDataURL(props.theme.menuUrl, { width: 220, margin: 2, color: { dark: '#1d1a2e', light: '#ffffff' } }).then(setQrDataUrl);
   }, [props.theme.menuUrl]);
 
@@ -2038,7 +2064,7 @@ function Dashboard(props: {
     return () => window.removeEventListener('keydown', closeNavigation);
   }, [mobileMoreOpen, sidebarExpanded]);
 
-  const sidebarItems: Array<{ id: DashboardSection; label: string; icon: LucideIcon }> = [
+  let sidebarItems: Array<{ id: DashboardSection; label: string; icon: LucideIcon }> = [
     { id: 'overview', label: t(props.locale, 'dashboard'), icon: LayoutDashboard },
     { id: 'pos', label: props.locale === 'de' ? 'Kasse / POS' : 'Point of sale', icon: Monitor },
     { id: 'items', label: t(props.locale, 'manageItems'), icon: PackageOpen },
@@ -2057,6 +2083,8 @@ function Dashboard(props: {
     sidebarItems.splice(1, 0, { id: 'users', label: t(props.locale, 'users'), icon: UsersRound });
     sidebarItems.push({ id: 'footer', label: 'Footer', icon: Copyright });
   }
+
+  if (catalogOnly) sidebarItems = sidebarItems.filter(({ id }) => catalogSections.includes(id));
 
   const sortedCategories = useMemo(
     () => [...props.categories].sort((a, b) => a.sortOrder - b.sortOrder),
@@ -2257,13 +2285,13 @@ function Dashboard(props: {
       </aside>
 
       <nav className={`dashboard-mobile-nav ${mobileMoreOpen ? 'more-open' : ''}`} aria-label={t(props.locale, 'menu')}>
-        {!mobileMoreOpen ? <div className="dashboard-mobile-primary">
+        {!mobileMoreOpen ? <div className={catalogOnly ? "dashboard-mobile-primary catalog-only" : "dashboard-mobile-primary"}>
           {mobilePrimaryItems.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={activeSection === id ? 'active' : ''} onClick={() => selectDashboardSection(id)}>
             <Icon aria-hidden="true" /><span>{label}</span>
           </button>)}
-          <button type="button" className="dashboard-mobile-more" onClick={() => setMobileMoreOpen(true)} aria-expanded="false">
+          {mobileMoreItems.length > 0 && <button type="button" className="dashboard-mobile-more" onClick={() => setMobileMoreOpen(true)} aria-expanded="false">
             <MoreHorizontal aria-hidden="true" /><span>{props.locale === 'de' ? 'Mehr' : 'More'}</span>
-          </button>
+          </button>}
         </div> : <div className="dashboard-mobile-more-panel">
           <div className="dashboard-mobile-more-head"><div><strong>{props.locale === 'de' ? 'Weitere Bereiche' : 'More sections'}</strong><small>{activeLabel}</small></div></div>
           <div className="dashboard-mobile-more-grid">
@@ -2616,7 +2644,7 @@ function ItemsManager({
   const submitItem = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const validSizes = form.hasSizes ? form.sizes.filter((size) => size.name.en.trim() || size.name.de.trim()) : [];
-    const price = form.hasSizes ? Math.min(...validSizes.filter((size) => size.available).map((size) => Number(size.price))) : Number(form.price);
+    const price = !catalogOnly && form.hasSizes ? Math.min(...validSizes.filter((size) => size.available).map((size) => Number(size.price))) : Number(form.price);
     if (!form.nameEn.trim()) {
       setFormError(t(locale, 'itemNameRequired'));
       return;
@@ -2637,7 +2665,7 @@ function ItemsManager({
       setFormError(locale === 'de' ? 'Bitte ein Bild hochladen oder eine sichere HTTPS-Adresse verwenden.' : 'Upload an image or use a secure HTTPS URL.');
       return;
     }
-    const invalidSizes = form.hasSizes && (!validSizes.length || !validSizes.some((size) => size.available) || validSizes.some((size) => !size.name.en.trim() || !size.name.de.trim() || !Number.isFinite(Number(size.price)) || Number(size.price) <= 0));
+    const invalidSizes = !catalogOnly && form.hasSizes && (!validSizes.length || !validSizes.some((size) => size.available) || validSizes.some((size) => !size.name.en.trim() || !size.name.de.trim() || !Number.isFinite(Number(size.price)) || Number(size.price) <= 0));
     if (invalidSizes) {
       setFormError(locale === 'de' ? 'Bitte alle Größen vollständig ausfüllen und mindestens eine aktivieren.' : 'Complete every size and keep at least one available.');
       return;
@@ -2645,6 +2673,7 @@ function ItemsManager({
 
     const previous = editingItemId ? items.find(item => item.id === editingItemId) : undefined;
     const item: MenuItem = {
+      ...previous,
       id: previous?.id || `item-${Date.now()}`,
       categoryId: form.categoryId,
       name: { en: form.nameEn.trim(), de: form.nameDe.trim() || form.nameEn.trim() },
@@ -2659,7 +2688,7 @@ function ItemsManager({
       available: form.available,
       sortOrder: previous?.sortOrder || items.length + 1,
       includedItemIds: previous?.includedItemIds,
-      sizes: form.hasSizes ? validSizes.map((size) => ({ ...size, price:Number(size.price) })) : [],
+      sizes: catalogOnly ? previous?.sizes : form.hasSizes ? validSizes.map((size) => ({ ...size, price:Number(size.price) })) : [],
       preparation: previous?.preparation,
     };
 
@@ -2732,9 +2761,9 @@ function ItemsManager({
             {item.sizes?.length
               ? <span className="item-size-price">{locale === 'de' ? 'Ab' : 'From'} {currency.format(Math.min(...item.sizes.filter((size) => size.available).map((size) => size.price)))}</span>
               : <input type="number" value={item.price} onChange={(event) => updateItem(item.id, { price: Number(event.target.value) })} />}
-            <button title={locale === 'de' ? 'Zubereitung bearbeiten' : 'Edit preparation'} onClick={() => setPreparationItem(item)}>
+            {!catalogOnly && <button title={locale === 'de' ? 'Zubereitung bearbeiten' : 'Edit preparation'} onClick={() => setPreparationItem(item)}>
               <ChefHat size={16} />
-            </button>
+            </button>}
             <button title={locale === 'de' ? 'Artikel und Bild bearbeiten' : 'Edit item and image'} onClick={() => openEditItem(item)}>
               <Edit3 size={16} />
             </button>
@@ -2777,9 +2806,9 @@ function ItemsManager({
                   ))}
                 </select>
               </label>
-              {!form.hasSizes && <label>
+              {(catalogOnly || !form.hasSizes) && <label>
                 {t(locale, 'price')}
-                <input type="number" min="0" step="0.01" value={form.price} onChange={(event) => setForm({ ...form, price: event.target.value })} placeholder="8.50" />
+                <input type="number" min="0" step="0.01" readOnly={catalogOnly && form.hasSizes} value={form.price} onChange={(event) => setForm({ ...form, price: event.target.value })} placeholder="8.50" />
               </label>}
               <label className="wide">
                 {t(locale, 'description')}
@@ -2799,7 +2828,7 @@ function ItemsManager({
                 </div>
                 <label>
                   {t(locale, 'imageUrl')}
-                  <input type="url" value={form.imageUrl} onChange={(event) => setForm({ ...form, imageUrl: event.target.value })} placeholder="https://..." />
+                  <input type="text" inputMode="url" value={form.imageUrl} onChange={(event) => setForm({ ...form, imageUrl: event.target.value })} placeholder="https://..." />
                 </label>
                 <label className="small-action neutral upload-button">
                   <Image size={16} /> {t(locale, 'uploadImage')}
@@ -2840,7 +2869,7 @@ function ItemsManager({
               </div>
             </div>
 
-            <section className="size-editor">
+            {!catalogOnly && <section className="size-editor">
               <div className="size-editor-heading">
                 <div><span>{locale === 'de' ? 'PREISSTRUKTUR' : 'PRICING'}</span><h3>{locale === 'de' ? 'Hat dieser Artikel Größen?' : 'Does this item have sizes?'}</h3><p>{locale === 'de' ? 'Jede Größe erhält einen eigenen Endpreis.' : 'Each size has its own final selling price.'}</p></div>
                 <label className="toggle-line"><input type="checkbox" checked={form.hasSizes} onChange={(event) => setForm({ ...form, hasSizes:event.target.checked, sizes:event.target.checked && !form.sizes.length ? [{ id:`size-${crypto.randomUUID()}`, name:{en:'',de:''}, price:Number(form.price) || 0, available:true }] : form.sizes })} />{form.hasSizes ? (locale === 'de' ? 'Größen aktiv' : 'Sizes enabled') : (locale === 'de' ? 'Ein Preis' : 'Single price')}</label>
@@ -2855,7 +2884,7 @@ function ItemsManager({
                 </div>)}</div>
                 <button type="button" className="small-action neutral" onClick={() => setForm({ ...form, sizes:[...form.sizes,{ id:`size-${crypto.randomUUID()}`,name:{en:'',de:''},price:0,available:true }] })}><Plus size={16}/>{locale === 'de' ? 'Größe hinzufügen' : 'Add size'}</button>
               </>}
-            </section>
+            </section>}
 
             {formError && <p className="form-error">{formError}</p>}
             <div className="modal-actions">
@@ -2870,7 +2899,7 @@ function ItemsManager({
         </div>,
         portalTarget,
       )}
-      {preparationItem && (
+      {!catalogOnly && preparationItem && (
         <PreparationEditor
           locale={locale}
           item={preparationItem}
@@ -3115,7 +3144,7 @@ function OffersManager({
                   </label>
                   <label>
                     {t(locale, 'offerImageUrl')}
-                    <input type="url" value={imageUrl} onChange={(event) => setImageUrl(event.target.value)} placeholder="https://..." />
+                    <input type="text" inputMode="url" value={imageUrl} onChange={(event) => setImageUrl(event.target.value)} placeholder="https://..." />
                   </label>
                   <label className="small-action neutral upload-button">
                     <Image size={16} /> {t(locale, 'uploadOfferImage')}
@@ -3579,7 +3608,7 @@ function UsersManager({ locale, users, setUsers }: { locale: Locale; users: AppU
     name: '',
     email: '',
     role: 'owner',
-    restaurant: 'Sweezypop',
+    restaurant: 'Bahloul Grill',
     active: true,
     station: 'all',
   });
@@ -3646,8 +3675,8 @@ function UsersManager({ locale, users, setUsers }: { locale: Locale; users: AppU
             <select value={user.role} onChange={(event) => setUsers(users.map((current) => (current.id === user.id ? { ...current, role: event.target.value as AppUser['role'] } : current)))}>
               <option value="owner">{t(locale, 'owner')}</option>
               <option value="admin">{t(locale, 'admin')}</option>
-              <option value="staff">Staff</option>
-              <option value="cashier">Cashier</option>
+              {(!catalogOnly || user.role === 'staff') && <option value="staff">Staff</option>}
+              {(!catalogOnly || user.role === 'cashier') && <option value="cashier">Cashier</option>}
             </select>
             <input value={user.restaurant} onChange={(event) => setUsers(users.map((current) => (current.id === user.id ? { ...current, restaurant: event.target.value } : current)))} />
             <input value={user.station || 'all'} onChange={(event) => setUsers(users.map((current) => (current.id === user.id ? { ...current, station: event.target.value } : current)))} />
@@ -3690,8 +3719,8 @@ function UsersManager({ locale, users, setUsers }: { locale: Locale; users: AppU
                 <select value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value as AppUser['role'] })}>
                   <option value="owner">{t(locale, 'owner')}</option>
                   <option value="admin">{t(locale, 'admin')}</option>
-                  <option value="staff">Staff</option>
-                  <option value="cashier">Cashier</option>
+                  {!catalogOnly && <option value="staff">Staff</option>}
+                  {!catalogOnly && <option value="cashier">Cashier</option>}
                 </select>
               </label>
               <label>

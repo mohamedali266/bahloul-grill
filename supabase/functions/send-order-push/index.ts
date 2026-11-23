@@ -41,7 +41,7 @@ Deno.serve(async (request) => {
 
     const publicKey = Deno.env.get('VAPID_PUBLIC_KEY');
     const privateKey = Deno.env.get('VAPID_PRIVATE_KEY');
-    const subject = Deno.env.get('VAPID_SUBJECT') || 'mailto:notifications@sweezypop.de';
+    const subject = Deno.env.get('VAPID_SUBJECT') || '';
     if (!publicKey || !privateKey) throw new Error('Push service is not configured');
     webpush.setVapidDetails(subject, publicKey, privateKey);
 
@@ -59,8 +59,8 @@ Deno.serve(async (request) => {
       const payload = JSON.stringify({
         title:locale === 'de' ? `Bestellung #${order.order_number}` : `Order #${order.order_number}`,
         body:copy,
-        icon:'/brand/sweezypop-app-icon-v2-192.png',
-        badge:'/brand/sweezypop-app-icon-v2-192.png',
+        icon:'/brand/bahloul-grill-icon-192.png',
+        badge:'/brand/bahloul-grill-icon-192.png',
         tag:`order-${order.id}`,
         url:'/',
       });

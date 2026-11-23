@@ -1,0 +1,898 @@
+{
+  "source": "Photographs of the printed Bahloul Grill menu supplied by the owner",
+  "notes": "German names and prices transcribed from the printed menu. English text translated. Printed numbering is retained in IDs. Two drinks share printed number 78. Allergen and additive codes omitted because the legend is too small to verify.",
+  "categories": [
+    {
+      "id": "grill-kilo",
+      "name": {
+        "de": "Grillgerichte pro Kilogramm",
+        "en": "Grill by the kilogram"
+      },
+      "sortOrder": 1
+    },
+    {
+      "id": "teller",
+      "name": {
+        "de": "Teller",
+        "en": "Plates"
+      },
+      "sortOrder": 2
+    },
+    {
+      "id": "sandwich",
+      "name": {
+        "de": "Sandwichs",
+        "en": "Sandwiches"
+      },
+      "sortOrder": 3
+    },
+    {
+      "id": "warm",
+      "name": {
+        "de": "Warme Vorspeisen",
+        "en": "Hot starters"
+      },
+      "sortOrder": 4
+    },
+    {
+      "id": "cold",
+      "name": {
+        "de": "Vorspeisen & Salate",
+        "en": "Cold starters & salads"
+      },
+      "sortOrder": 5
+    },
+    {
+      "id": "drinks",
+      "name": {
+        "de": "Getränke",
+        "en": "Drinks"
+      },
+      "sortOrder": 6
+    }
+  ],
+  "items": [
+    {
+      "id": "bahloul-menu-01",
+      "categoryId": "grill-kilo",
+      "name": {
+        "de": "1 kg Lammspieß",
+        "en": "1 kg lamb skewers"
+      },
+      "description": {
+        "de": "Lammfleisch, dazu Hommus, Auberginenpüree, Salat, gegrillte Tomate, Zwiebel, Brot.",
+        "en": "Lamb with hummus, aubergine purée, salad, grilled tomato, onion and bread."
+      },
+      "price": 60,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 1
+    },
+    {
+      "id": "bahloul-menu-02",
+      "categoryId": "grill-kilo",
+      "name": {
+        "de": "1 kg Kebab Lamm",
+        "en": "1 kg lamb kofta"
+      },
+      "description": {
+        "de": "Hackfleischspieß; dazu Hommus, Salat, gegrillte Tomate, Zwiebel, Brot, Pommes frites.",
+        "en": "Minced lamb skewers with hummus, salad, grilled tomato, onion, bread and fries."
+      },
+      "price": 50,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 2
+    },
+    {
+      "id": "bahloul-menu-03",
+      "categoryId": "grill-kilo",
+      "name": {
+        "de": "1 kg Mix-Grillteller",
+        "en": "1 kg mixed grill platter"
+      },
+      "description": {
+        "de": "Lammspieß, Shisch-Tawoukspieß, Hackfleischspieß; dazu Hommus, Salat, gegrillte Tomate, Zwiebel, Brot und Pommes frites.",
+        "en": "Lamb, chicken and minced meat skewers with hummus, salad, grilled tomato, onion, bread and fries."
+      },
+      "price": 55,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 3
+    },
+    {
+      "id": "bahloul-menu-04",
+      "categoryId": "grill-kilo",
+      "name": {
+        "de": "1 kg Hähnchen Kebab",
+        "en": "1 kg chicken kofta"
+      },
+      "description": {
+        "de": "Gehacktes Hähnchenfleisch, dazu Hommus, Salat, gegrillte Tomate, Zwiebel, Brot und Pommes frites.",
+        "en": "Minced chicken with hummus, salad, grilled tomato, onion, bread and fries."
+      },
+      "price": 40,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 4
+    },
+    {
+      "id": "bahloul-menu-05",
+      "categoryId": "grill-kilo",
+      "name": {
+        "de": "1 kg Shisch-Tawouk",
+        "en": "1 kg shish tawook"
+      },
+      "description": {
+        "de": "Hähnchen-Fleischspieß, dazu Krautsalat, Knoblauchpaste, gegrillte Tomate, Pommes frites.",
+        "en": "Chicken skewers with cabbage salad, garlic paste, grilled tomato and fries."
+      },
+      "price": 45,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 5
+    },
+    {
+      "id": "bahloul-menu-06",
+      "categoryId": "grill-kilo",
+      "name": {
+        "de": "1 kg gemischtes Kebab",
+        "en": "1 kg mixed kofta"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 55,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 6
+    },
+    {
+      "id": "bahloul-menu-07",
+      "categoryId": "grill-kilo",
+      "name": {
+        "de": "1 kg gegrillte Flügel",
+        "en": "1 kg grilled chicken wings"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 40,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 7
+    },
+    {
+      "id": "bahloul-menu-15",
+      "categoryId": "teller",
+      "name": {
+        "de": "Lammspieß",
+        "en": "Lamb skewers"
+      },
+      "description": {
+        "de": "Lammfleisch, dazu Hommus, Auberginenpüree, Salat, gegrillte Tomate, Zwiebel, Brot und Pommes frites.",
+        "en": "Lamb with hummus, aubergine purée, salad, grilled tomato, onion, bread and fries."
+      },
+      "price": 16,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 8
+    },
+    {
+      "id": "bahloul-menu-16",
+      "categoryId": "teller",
+      "name": {
+        "de": "Kebab Lamm",
+        "en": "Lamb kofta"
+      },
+      "description": {
+        "de": "Hackfleischspieß, dazu Hommus, Salat, gegrillte Tomate, Zwiebel, Brot und Pommes frites.",
+        "en": "Minced lamb skewers with hummus, salad, grilled tomato, onion, bread and fries."
+      },
+      "price": 15,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 9,
+      "imageUrl": "/menu-images/bahloul/lamb-kofta.jpg"
+    },
+    {
+      "id": "bahloul-menu-17",
+      "categoryId": "teller",
+      "name": {
+        "de": "Mix-Grillteller",
+        "en": "Mixed grill plate"
+      },
+      "description": {
+        "de": "Lammspieß, Shisch-Tawoukspieß, Hackfleischspieß; dazu Hommus, Salat, gegrillte Tomate, Zwiebel, Brot und Pommes frites.",
+        "en": "Lamb, chicken and minced meat skewers with hummus, salad, grilled tomato, onion, bread and fries."
+      },
+      "price": 16,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 10,
+      "imageUrl": "/menu-images/bahloul/mixed-grill.jpg"
+    },
+    {
+      "id": "bahloul-menu-18",
+      "categoryId": "teller",
+      "name": {
+        "de": "Hähnchen Kebab",
+        "en": "Chicken kofta"
+      },
+      "description": {
+        "de": "Gehacktes Hähnchenfleisch, Salat, gegrillte Tomate, Zwiebel, Brot und Pommes frites.",
+        "en": "Minced chicken, salad, grilled tomato, onion, bread and fries."
+      },
+      "price": 14,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 11,
+      "imageUrl": "/menu-images/bahloul/chicken-kofta-meal.jpg"
+    },
+    {
+      "id": "bahloul-menu-19",
+      "categoryId": "teller",
+      "name": {
+        "de": "Shisch-Tawouk",
+        "en": "Shish tawook"
+      },
+      "description": {
+        "de": "Hähnchen-Fleischspieß, dazu Krautsalat, Knoblauchpaste, gegrillte Tomate, Brot und Pommes frites.",
+        "en": "Chicken skewers with cabbage salad, garlic paste, grilled tomato, bread and fries."
+      },
+      "price": 14,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 12
+    },
+    {
+      "id": "bahloul-menu-20",
+      "categoryId": "teller",
+      "name": {
+        "de": "Kebab Grill Lamm",
+        "en": "Lamb skewers & kofta"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 16,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 13,
+      "imageUrl": "/menu-images/bahloul/lamb-pieces-and-kofta.jpg"
+    },
+    {
+      "id": "bahloul-menu-21",
+      "categoryId": "teller",
+      "name": {
+        "de": "Grill Soda Lamm",
+        "en": "Grilled lamb liver"
+      },
+      "description": {
+        "de": "Dazu Brot & Pommes frites.",
+        "en": "With bread and fries."
+      },
+      "price": 15,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 14,
+      "imageUrl": "/menu-images/bahloul/grilled-lamb-liver.jpg"
+    },
+    {
+      "id": "bahloul-menu-22",
+      "categoryId": "teller",
+      "name": {
+        "de": "Frittierte Soda",
+        "en": "Fried lamb liver"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 15,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 15
+    },
+    {
+      "id": "bahloul-menu-23",
+      "categoryId": "teller",
+      "name": {
+        "de": "Gegrillte Flügel",
+        "en": "Grilled chicken wings"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 14,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 16,
+      "imageUrl": "/menu-images/bahloul/chicken-wings.jpg"
+    },
+    {
+      "id": "bahloul-menu-24",
+      "categoryId": "teller",
+      "name": {
+        "de": "Falafel Teller",
+        "en": "Falafel plate"
+      },
+      "description": {
+        "de": "Frittierte Kichererbsenbällchen mit Hommus, Salat & Sauce, dazu Brot & Pommes frites.",
+        "en": "Fried chickpea balls with hummus, salad and sauce, served with bread and fries."
+      },
+      "price": 7,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 17
+    },
+    {
+      "id": "bahloul-menu-25",
+      "categoryId": "teller",
+      "name": {
+        "de": "Makali Teller",
+        "en": "Fried vegetable plate"
+      },
+      "description": {
+        "de": "Verschiedene frittierte Gemüsesorten mit Salat & Sauce, dazu Brot & Pommes frites.",
+        "en": "Assorted fried vegetables with salad and sauce, served with bread and fries."
+      },
+      "price": 8,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 18
+    },
+    {
+      "id": "bahloul-menu-26",
+      "categoryId": "teller",
+      "name": {
+        "de": "Makali Mix Teller",
+        "en": "Mixed vegetable plate"
+      },
+      "description": {
+        "de": "Verschiedene frittierte Gemüsesorten, Halloumi, Falafel, mit Salat & Sauce, dazu Brot & Pommes frites.",
+        "en": "Assorted fried vegetables, halloumi and falafel with salad and sauce, served with bread and fries."
+      },
+      "price": 10,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 19
+    },
+    {
+      "id": "bahloul-menu-27",
+      "categoryId": "teller",
+      "name": {
+        "de": "Halloumi Teller",
+        "en": "Halloumi plate"
+      },
+      "description": {
+        "de": "Frittierter Käse mit Salat & Sauce, dazu Brot & Pommes frites.",
+        "en": "Fried cheese with salad and sauce, served with bread and fries."
+      },
+      "price": 7.5,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 20
+    },
+    {
+      "id": "bahloul-menu-29",
+      "categoryId": "teller",
+      "name": {
+        "de": "Lammkopf Teller",
+        "en": "Lamb head plate"
+      },
+      "description": {
+        "de": "Mit Salat & Sauce, dazu Brot & Pommes frites.",
+        "en": "With salad and sauce, served with bread and fries."
+      },
+      "price": 18,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 21
+    },
+    {
+      "id": "bahloul-menu-30",
+      "categoryId": "teller",
+      "name": {
+        "de": "Lammzunge Teller",
+        "en": "Lamb tongue plate"
+      },
+      "description": {
+        "de": "Mit Salat & Sauce, dazu Brot & Pommes frites.",
+        "en": "With salad and sauce, served with bread and fries."
+      },
+      "price": 15,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 22
+    },
+    {
+      "id": "bahloul-menu-31",
+      "categoryId": "teller",
+      "name": {
+        "de": "Wurst Teller",
+        "en": "Sausage plate"
+      },
+      "description": {
+        "de": "Mit Salat & Sauce, dazu Brot & Pommes frites.",
+        "en": "With salad and sauce, served with bread and fries."
+      },
+      "price": 17,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 23,
+      "imageUrl": "/menu-images/bahloul/sujukat.jpg"
+    },
+    {
+      "id": "bahloul-menu-32",
+      "categoryId": "teller",
+      "name": {
+        "de": "Gegrillt / gebratenes Mark",
+        "en": "Grilled / fried bone marrow"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 17,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 24
+    },
+    {
+      "id": "bahloul-menu-34",
+      "categoryId": "teller",
+      "name": {
+        "de": "Königliches Al Bahloul",
+        "en": "Al Bahloul royal platter"
+      },
+      "description": {
+        "de": "Gegrillte Lammherzen, Lammleber, Schaf-Ei, dazu Salat, Sauce & Pommes.",
+        "en": "Grilled lamb hearts, lamb liver and sheep testicles, served with salad, sauce and fries."
+      },
+      "price": 17,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 25,
+      "imageUrl": "/menu-images/bahloul/bahloul-royal.jpg"
+    },
+    {
+      "id": "bahloul-menu-35",
+      "categoryId": "teller",
+      "name": {
+        "de": "Reis mit Fleisch oder Huhn",
+        "en": "Rice with meat or chicken"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 17,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 26,
+      "imageUrl": "/menu-images/bahloul/rice-with-meat.jpg"
+    },
+    {
+      "id": "bahloul-menu-39",
+      "categoryId": "sandwich",
+      "name": {
+        "de": "Lammspieß",
+        "en": "Lamb skewer sandwich"
+      },
+      "description": {
+        "de": "1x Lammfleisch-Spieß, dazu Hommus, Auberginenpüree, Salat, gegrillte Tomate, Zwiebel.",
+        "en": "One lamb skewer with hummus, aubergine purée, salad, grilled tomato and onion."
+      },
+      "price": 7,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 27
+    },
+    {
+      "id": "bahloul-menu-40",
+      "categoryId": "sandwich",
+      "name": {
+        "de": "Kebab Lamm",
+        "en": "Lamb kofta sandwich"
+      },
+      "description": {
+        "de": "2x Lamm-Hackfleischspieß, dazu Hommus, Salat.",
+        "en": "Two minced lamb skewers with hummus and salad."
+      },
+      "price": 7,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 28
+    },
+    {
+      "id": "bahloul-menu-41",
+      "categoryId": "sandwich",
+      "name": {
+        "de": "Kebab Hähnchen",
+        "en": "Chicken kofta sandwich"
+      },
+      "description": {
+        "de": "2x Hähnchen-Hackfleischspieß, dazu Hommus, Salat.",
+        "en": "Two minced chicken skewers with hummus and salad."
+      },
+      "price": 6,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 29
+    },
+    {
+      "id": "bahloul-menu-42",
+      "categoryId": "sandwich",
+      "name": {
+        "de": "Shisch-Tawouk",
+        "en": "Shish tawook sandwich"
+      },
+      "description": {
+        "de": "Hähnchen-Fleischspieß, dazu Krautsalat, Mayonnaise, Knoblauchpaste, gegrillte Tomate.",
+        "en": "Chicken skewer with cabbage salad, mayonnaise, garlic paste and grilled tomato."
+      },
+      "price": 6,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 30
+    },
+    {
+      "id": "bahloul-menu-43",
+      "categoryId": "sandwich",
+      "name": {
+        "de": "Grill Leber Lamm",
+        "en": "Grilled lamb liver sandwich"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 7,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 31
+    },
+    {
+      "id": "bahloul-menu-44",
+      "categoryId": "sandwich",
+      "name": {
+        "de": "Falafel Sandwichs",
+        "en": "Falafel sandwich"
+      },
+      "description": {
+        "de": "Frittierte Kichererbsenbällchen mit Salat & Sauce.",
+        "en": "Fried chickpea balls with salad and sauce."
+      },
+      "price": 4,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 32
+    },
+    {
+      "id": "bahloul-menu-45",
+      "categoryId": "sandwich",
+      "name": {
+        "de": "Makali Sandwichs",
+        "en": "Fried vegetable sandwich"
+      },
+      "description": {
+        "de": "Verschiedene frittierte Gemüsesorten mit Salat & Sauce.",
+        "en": "Assorted fried vegetables with salad and sauce."
+      },
+      "price": 4,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 33
+    },
+    {
+      "id": "bahloul-menu-47",
+      "categoryId": "sandwich",
+      "name": {
+        "de": "Halloumi Sandwichs",
+        "en": "Halloumi sandwich"
+      },
+      "description": {
+        "de": "Frittierter Käse mit Salat & Sauce.",
+        "en": "Fried cheese with salad and sauce."
+      },
+      "price": 4,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 34
+    },
+    {
+      "id": "bahloul-menu-48",
+      "categoryId": "sandwich",
+      "name": {
+        "de": "Pommes Sandwichs",
+        "en": "Fries sandwich"
+      },
+      "description": {
+        "de": "Pommes, Salat & Knoblauchsauce.",
+        "en": "Fries, salad and garlic sauce."
+      },
+      "price": 4,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 35
+    },
+    {
+      "id": "bahloul-menu-49",
+      "categoryId": "sandwich",
+      "name": {
+        "de": "Lammkopf Sandwichs",
+        "en": "Lamb head sandwich"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 8,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 36
+    },
+    {
+      "id": "bahloul-menu-50",
+      "categoryId": "sandwich",
+      "name": {
+        "de": "Lammzunge Sandwichs",
+        "en": "Lamb tongue sandwich"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 7,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 37
+    },
+    {
+      "id": "bahloul-menu-55",
+      "categoryId": "warm",
+      "name": {
+        "de": "Foul mit Öl",
+        "en": "Foul with oil"
+      },
+      "description": {
+        "de": "Saubohnen & Kichererbsen in Zitrone, Knoblauch, Salz & Olivenöl.",
+        "en": "Fava beans and chickpeas with lemon, garlic, salt and olive oil."
+      },
+      "price": 6,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 38
+    },
+    {
+      "id": "bahloul-menu-56",
+      "categoryId": "warm",
+      "name": {
+        "de": "Foul mit Joghurt",
+        "en": "Foul with yoghurt"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 6,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 39
+    },
+    {
+      "id": "bahloul-menu-57",
+      "categoryId": "warm",
+      "name": {
+        "de": "Pommes Teller",
+        "en": "Fries plate"
+      },
+      "description": {
+        "de": "Salat & Knoblauchsauce.",
+        "en": "Salad and garlic sauce."
+      },
+      "price": 4,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 40
+    },
+    {
+      "id": "bahloul-menu-58",
+      "categoryId": "warm",
+      "name": {
+        "de": "Grill Kibbeh – 1 Stück",
+        "en": "Grilled kibbeh – 1 piece"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 3,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 41
+    },
+    {
+      "id": "bahloul-menu-59",
+      "categoryId": "warm",
+      "name": {
+        "de": "Gebratenes Kibbeh – 1 Stück",
+        "en": "Fried kibbeh – 1 piece"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 2.5,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 42
+    },
+    {
+      "id": "bahloul-menu-60",
+      "categoryId": "warm",
+      "name": {
+        "de": "Linsensuppe",
+        "en": "Lentil soup"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 4,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 43
+    },
+    {
+      "id": "bahloul-menu-66",
+      "categoryId": "cold",
+      "name": {
+        "de": "Gemischter Salat",
+        "en": "Mixed salad"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 6,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 44
+    },
+    {
+      "id": "bahloul-menu-67",
+      "categoryId": "cold",
+      "name": {
+        "de": "Hummus",
+        "en": "Hummus"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 6,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 45,
+      "imageUrl": "/menu-images/bahloul/hummus.jpg"
+    },
+    {
+      "id": "bahloul-menu-68",
+      "categoryId": "cold",
+      "name": {
+        "de": "Mutabal",
+        "en": "Mutabal"
+      },
+      "description": {
+        "de": "Gegrillte Auberginen (püriert) mit Zitrone, Joghurt, Sesampaste und Olivenöl.",
+        "en": "Grilled aubergine purée with lemon, yoghurt, sesame paste and olive oil."
+      },
+      "price": 6,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 46
+    },
+    {
+      "id": "bahloul-menu-74",
+      "categoryId": "drinks",
+      "name": {
+        "de": "Ayran – 0,25 l",
+        "en": "Ayran – 0.25 l"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 1.5,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 47
+    },
+    {
+      "id": "bahloul-menu-75",
+      "categoryId": "drinks",
+      "name": {
+        "de": "Wasser – 0,5 l",
+        "en": "Water – 0.5 l"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 1.5,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 48
+    },
+    {
+      "id": "bahloul-menu-76",
+      "categoryId": "drinks",
+      "name": {
+        "de": "Coca-Cola – 0,33 l",
+        "en": "Coca-Cola – 0.33 l"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 2,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 49
+    },
+    {
+      "id": "bahloul-menu-77",
+      "categoryId": "drinks",
+      "name": {
+        "de": "Fanta – 0,33 l",
+        "en": "Fanta – 0.33 l"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 2,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 50
+    },
+    {
+      "id": "bahloul-menu-78-sprite",
+      "categoryId": "drinks",
+      "name": {
+        "de": "Sprite – 0,33 l",
+        "en": "Sprite – 0.33 l"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 2,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 51
+    },
+    {
+      "id": "bahloul-menu-78-fritz",
+      "categoryId": "drinks",
+      "name": {
+        "de": "Fritz Cola – 0,33 l",
+        "en": "Fritz Cola – 0.33 l"
+      },
+      "description": {
+        "de": "",
+        "en": ""
+      },
+      "price": 2.5,
+      "imageStyle": "grill",
+      "available": true,
+      "sortOrder": 52
+    }
+  ]
+}

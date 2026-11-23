@@ -1,14 +1,13 @@
 /* global self, caches, fetch, URL, Response */
 
-const CACHE_NAME = 'sweezypop-static-v12';
+const catalogOnly = new URL(self.location.href).searchParams.has('catalog-only');
+const CACHE_NAME = 'bahloul-grill-static-v13';
 const CORE_ASSETS = [
   '/',
-  '/brand/sweezypop-logo-3d-v3.png',
-  '/brand/sweezypop-loader-v2.webp',
-  '/brand/sweezypop-hero-background-desktop-v1.webp',
-  '/brand/sweezypop-app-icon-v2-64.png',
-  '/brand/sweezypop-app-icon-v2-192.png',
-  '/brand/sweezypop-app-icon-v2-512.png',
+  '/brand/bahloul-grill-logo.png',
+  '/brand/bahloul-grill-icon-64.png',
+  '/brand/bahloul-grill-icon-192.png',
+  '/brand/bahloul-grill-icon-512.png',
   '/order-received.gif',
   '/order-preparing.gif',
   '/order-ready.gif',
@@ -48,14 +47,15 @@ self.addEventListener('fetch', (event) => {
 });
 
 self.addEventListener('push', (event) => {
+  if (catalogOnly) return;
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch { data = {}; }
-  const title = data.title || 'Sweezypop';
+  const title = data.title || 'Bahloul Grill';
   event.waitUntil(self.registration.showNotification(title, {
     body:data.body || '',
-    icon:data.icon || '/brand/sweezypop-app-icon-v2-192.png',
-    badge:data.badge || '/brand/sweezypop-app-icon-v2-192.png',
-    tag:data.tag || 'sweezypop-order',
+    icon:data.icon || '/brand/bahloul-grill-icon-192.png',
+    badge:data.badge || '/brand/bahloul-grill-icon-192.png',
+    tag:data.tag || 'bahloul-grill-order',
     renotify:true,
     data:{ url:data.url || '/' },
   }));

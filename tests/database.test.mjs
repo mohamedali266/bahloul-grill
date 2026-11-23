@@ -22,16 +22,16 @@ const staff='00000000-0000-4000-8000-000000000003';
 const cashier='00000000-0000-4000-8000-000000000004';
 await db.exec(`insert into auth.users values ('${admin}'),('${owner}'),('${staff}'),('${cashier}');
 insert into profiles(id,auth_user_id,restaurant_id,name,email,role) values
-('admin','${admin}','sweezypop','Admin','admin@test.test','admin'),('owner','${owner}','sweezypop','Owner','owner@test.test','owner'),
-('staff','${staff}','sweezypop','Kitchen','staff@test.test','staff'),('cashier','${cashier}','sweezypop','Mia Cashier','cashier@test.test','cashier');
-insert into categories(id,restaurant_id,name_en,name_de) values ('food','sweezypop','Food','Speisen'),('offers','sweezypop','Offers','Angebote');
-insert into menu_items(id,restaurant_id,category_id,name_en,name_de,price) values ('cake','sweezypop','food','Cake','Kuchen',6.50),('drink','sweezypop','food','Drink','Getränk',3);
-insert into menu_items(id,restaurant_id,category_id,name_en,name_de,price,included_item_ids) values ('combo','sweezypop','offers','Combo','Kombi',8,array['cake','drink']);`);
+('admin','${admin}','bahloul-grill','Admin','admin@test.test','admin'),('owner','${owner}','bahloul-grill','Owner','owner@test.test','owner'),
+('staff','${staff}','bahloul-grill','Kitchen','staff@test.test','staff'),('cashier','${cashier}','bahloul-grill','Mia Cashier','cashier@test.test','cashier');
+insert into categories(id,restaurant_id,name_en,name_de) values ('food','bahloul-grill','Food','Speisen'),('offers','bahloul-grill','Offers','Angebote');
+insert into menu_items(id,restaurant_id,category_id,name_en,name_de,price) values ('cake','bahloul-grill','food','Cake','Kuchen',6.50),('drink','bahloul-grill','food','Drink','Getränk',3);
+insert into menu_items(id,restaurant_id,category_id,name_en,name_de,price,included_item_ids) values ('combo','bahloul-grill','offers','Combo','Kombi',8,array['cake','drink']);`);
 after(() => db.close());
 let saved;
 const key = '00000000-0000-4000-8000-000000000010';
 const place = async (requestKey=key,lines=[{id:'cake',quantity:2}],source='menu',clientToken='test-client-main-0001') =>
-  (await db.query('select place_order($1,$2,$3,$4,$5::jsonb,$6,$7) as result',['sweezypop',requestKey,'Anna','Ohne Sahne',JSON.stringify(lines),source,clientToken])).rows[0].result;
+  (await db.query('select place_order($1,$2,$3,$4,$5::jsonb,$6,$7) as result',['bahloul-grill',requestKey,'Anna','Ohne Sahne',JSON.stringify(lines),source,clientToken])).rows[0].result;
 test('atomic order, server prices, snapshots and unique number', async () => {
   saved=await place(key,[{id:'cake',quantity:2,price:0.01}]);
   assert.equal(saved.total,13);
@@ -92,7 +92,7 @@ test('review moderation is manager controlled and footer content is admin only',
   assert.equal(adminView.footer_copyright_en,'© 2026 Test. All rights reserved.');
 
   await db.query("select set_config('test.uid','',false)");
-  const publicReviews=(await db.query("select get_public_reviews('sweezypop',16) result")).rows[0].result;
+  const publicReviews=(await db.query("select get_public_reviews('bahloul-grill',16) result")).rows[0].result;
   assert.equal(publicReviews.length,1);
   assert.equal(publicReviews[0].display_name,'Anna');
   assert.equal(publicReviews[0].feedback,'Great service');
@@ -101,9 +101,9 @@ test('review moderation is manager controlled and footer content is admin only',
 
 test('site branding save is atomic, verified and manager only',async () => {
   const settings={
-    name:'Sweezy pop',logo_text:'Sweezy pop',logo_url:'https://assets.test/website.svg',
+    name:'Bahloul Grill',logo_text:'Bahloul Grill',logo_url:'https://assets.test/website.svg',
     app_icon_url:'https://assets.test/app.png',favicon_url:'https://assets.test/favicon.png',menu_url:'https://menu.test',
-    primary_color:'#aa22cc',accent_color:'#22aa99',lavender_color:'#bb99ee',background_color:'#fff7fb',
+    primary_color:'#aa22cc',accent_color:'#22aa99',lavender_color:'#bb99ee',background_color:'#fff6e9',
     surface_color:'#ffffff',text_color:'#211b33',muted_text_color:'#756a80',button_text_color:'#ffffff',
     card_color:'#ffffff',border_color:'#eadff0',social_links:[],phone_country_code:'+49',phone_number:'12345',
   };
@@ -112,7 +112,7 @@ test('site branding save is atomic, verified and manager only',async () => {
   assert.equal(savedSettings.logo_url,settings.logo_url);
   assert.equal(savedSettings.app_icon_url,settings.app_icon_url);
   assert.equal(savedSettings.favicon_url,settings.favicon_url);
-  assert.deepEqual((await db.query('select logo_url,app_icon_url,favicon_url from restaurants where id=$1',['sweezypop'])).rows[0],{
+  assert.deepEqual((await db.query('select logo_url,app_icon_url,favicon_url from restaurants where id=$1',['bahloul-grill'])).rows[0],{
     logo_url:settings.logo_url,app_icon_url:settings.app_icon_url,favicon_url:settings.favicon_url,
   });
   await db.query("select set_config('test.uid',$1,false)",[staff]);
@@ -121,8 +121,8 @@ test('site branding save is atomic, verified and manager only',async () => {
 
 test('public menu bootstrap returns the complete menu in one safe payload',async () => {
   await db.query("select set_config('test.uid','',false)");
-  const payload=(await db.query("select get_public_menu_bootstrap('sweezypop') result")).rows[0].result;
-  assert.equal(payload.restaurant.id,'sweezypop');
+  const payload=(await db.query("select get_public_menu_bootstrap('bahloul-grill') result")).rows[0].result;
+  assert.equal(payload.restaurant.id,'bahloul-grill');
   assert.equal(payload.categories.length,2);
   assert.equal(payload.items.length,3);
   assert.equal(payload.items.some(item=>item.name_en==='Cake'),true);
@@ -131,7 +131,7 @@ test('public menu bootstrap returns the complete menu in one safe payload',async
   await db.exec('set role anon');
   try {
     await assert.rejects(db.query('select * from menu_items'),/permission denied/);
-    assert.equal((await db.query("select get_public_menu_bootstrap('sweezypop') result")).rows[0].result.items.length,3);
+    assert.equal((await db.query("select get_public_menu_bootstrap('bahloul-grill') result")).rows[0].result.items.length,3);
   } finally {
     await db.exec('reset role');
   }
@@ -145,7 +145,7 @@ test('reject bad quantities, duplicate lines, empty name and anonymous POS',asyn
   await assert.rejects(place(randomUUID(),[{id:'cake',quantity:-1}]),/quantity/);
   await assert.rejects(place(randomUUID(),[{id:'cake',quantity:1},{id:'cake',quantity:1}]),/Duplicate/);
   await assert.rejects(place(randomUUID(),undefined,'pos'),/Access denied/);
-  await assert.rejects(db.query("select place_order('sweezypop',$1,'','', '[{\"id\":\"cake\",\"quantity\":1}]')",[randomUUID()]),/Invalid name/);
+  await assert.rejects(db.query("select place_order('bahloul-grill',$1,'','', '[{\"id\":\"cake\",\"quantity\":1}]')",[randomUUID()]),/Invalid name/);
 });
 test('disabling a component permanently stops its offer; server refuses it',async () => {
   await db.exec("update menu_items set available=false where id='drink'");
@@ -158,7 +158,7 @@ test('anonymous callers cannot read orders or bypass order creation',async () =>
   await db.exec('set role anon');
   try {
     assert.equal((await db.query('select * from orders')).rows.length,0);
-    await assert.rejects(db.exec("insert into orders(id,restaurant_id,customer_name,phone,total) values ('bad','sweezypop','X','',1)"),/permission denied/);
+    await assert.rejects(db.exec("insert into orders(id,restaurant_id,customer_name,phone,total) values ('bad','bahloul-grill','X','',1)"),/permission denied/);
     await assert.rejects(db.exec("update orders set total=0"),/permission denied/);
   } finally { await db.exec('reset role'); }
 });
@@ -186,9 +186,9 @@ test('staff need an open shift and can only advance orders through the kitchen w
   const shift=(await db.query('select start_staff_shift() result')).rows[0].result;
   assert.equal(shift.status,'open');
   assert.equal((await db.query('select start_staff_shift() result')).rows[0].result.id,shift.id);
-  const signalBefore=Number((await db.query("select revision from staff_order_signals where restaurant_id='sweezypop'")).rows[0].revision);
+  const signalBefore=Number((await db.query("select revision from staff_order_signals where restaurant_id='bahloul-grill'")).rows[0].revision);
   const order=await place(randomUUID(),[{id:'drink',quantity:1}],'menu','staff-flow-client-0001');
-  const signalAfter=Number((await db.query("select revision from staff_order_signals where restaurant_id='sweezypop'")).rows[0].revision);
+  const signalAfter=Number((await db.query("select revision from staff_order_signals where restaurant_id='bahloul-grill'")).rows[0].revision);
   assert.ok(signalAfter>signalBefore);
   const board=(await db.query('select get_staff_order_board() result')).rows[0].result;
   assert.ok(board.some(row=>row.id===order.id));
@@ -213,7 +213,7 @@ test('owners can edit existing staff but cannot change roles or create profiles'
   await db.query("select update_staff_member('staff','Prep','true','drinks')");
   const changed=(await db.query("select name,station,role from profiles where id='staff'")).rows[0];
   assert.deepEqual(changed,{name:'Prep',station:'drinks',role:'staff'});
-  await assert.rejects(db.query("select save_profile_changes('sweezypop','[]')"),/Access denied/);
+  await assert.rejects(db.query("select save_profile_changes('bahloul-grill','[]')"),/Access denied/);
   await db.query("select set_config('test.uid',$1,false)",[admin]);
 });
 test('cashier register uses trusted sales, immutable partial transfers and carries the closing balance',async () => {
@@ -256,19 +256,21 @@ test('cashier register uses trusted sales, immutable partial transfers and carri
   await db.query("select set_config('test.uid',$1,false)",[admin]);
 });
 test('catalog writes are targeted, optimistic and atomic',async () => {
-  const before={id:'cake',restaurant_id:'sweezypop',price:6.5};
+  await db.exec("update menu_items set prep_warning_en='Keep chilled' where id='cake'");
+  const before={id:'cake',restaurant_id:'bahloul-grill',price:6.5};
   const changes=[{table:'menu_items',id:'cake',before,after:{...before,price:7,category_id:'food'}}];
-  await db.query("select save_catalog_changes('sweezypop',$1)",[JSON.stringify(changes)]);
-  await assert.rejects(db.query("select save_catalog_changes('sweezypop',$1)",[JSON.stringify(changes)]),/Data changed/);
+  await db.query("select save_catalog_changes('bahloul-grill',$1)",[JSON.stringify(changes)]);
+  await assert.rejects(db.query("select save_catalog_changes('bahloul-grill',$1)",[JSON.stringify(changes)]),/Data changed/);
+  assert.equal((await db.query("select prep_warning_en from menu_items where id='cake'")).rows[0].prep_warning_en,'Keep chilled');
   assert.equal((await db.query("select unit_price from order_lines where order_id=$1",[saved.id])).rows[0].unit_price,'6.50');
   assert.equal((await db.query("select name_de from order_lines where order_id=$1",[saved.id])).rows[0].name_de,'Kuchen');
   const bad=[{table:'menu_items',id:'cake',before:{id:'cake',price:7},after:{...before,price:9,category_id:'food'}},{table:'orders',id:'bad',before:null,after:{id:'bad'}}];
-  await assert.rejects(db.query("select save_catalog_changes('sweezypop',$1)",[JSON.stringify(bad)]),/Invalid entity/);
+  await assert.rejects(db.query("select save_catalog_changes('bahloul-grill',$1)",[JSON.stringify(bad)]),/Invalid entity/);
   assert.equal((await db.query("select price from menu_items where id='cake'")).rows[0].price,'7.00');
 });
 test('owner cannot alter roles; temporary-password profiles cannot use POS',async () => {
   await db.query("select set_config('test.uid',$1,false)",[owner]);
-  await assert.rejects(db.query("select save_profile_changes('sweezypop','[]')"),/Access denied/);
+  await assert.rejects(db.query("select save_profile_changes('bahloul-grill','[]')"),/Access denied/);
   await db.exec("update profiles set must_change_password=true where id='owner'");
   await assert.rejects(place(randomUUID(),undefined,'pos'),/Access denied/);
   await db.query("select set_config('test.uid',$1,false)",[admin]);
@@ -382,7 +384,7 @@ test('product sizes use final server prices and reusable groups link by category
   ];
   const options=[{id:'cream',name:{en:'Cream',de:'Sahne'},priceDelta:1.25,available:true}];
   await db.query('update menu_items set sizes=$1::jsonb,price=3 where id=$2',[JSON.stringify(sizes),'drink']);
-  await db.query("insert into product_option_groups(id,restaurant_id,name_en,name_de,mode,required,min_select,max_select,options,linked_category_ids) values ('extras','sweezypop','Extras','Extras','multiple',false,0,2,$1::jsonb,array['food'])",[JSON.stringify(options)]);
+  await db.query("insert into product_option_groups(id,restaurant_id,name_en,name_de,mode,required,min_select,max_select,options,linked_category_ids) values ('extras','bahloul-grill','Extras','Extras','multiple',false,0,2,$1::jsonb,array['food'])",[JSON.stringify(options)]);
   await assert.rejects(db.query("select public.resolve_item_configuration_for_order(m, '[]', true) from menu_items m where id='drink'"), /Option selection limit/);
   const selections=[{groupId:'__size__',optionIds:['large']},{groupId:'extras',optionIds:['cream']}];
   const order=await place(randomUUID(),[{id:'drink',quantity:2,selections,price:.01}],'menu','shared-options-client-0001');
@@ -401,12 +403,12 @@ test('editing a reusable option group preserves old options and atomically adds 
   }));
   await db.query(`insert into product_option_groups(
     id,restaurant_id,name_en,name_de,mode,required,min_select,max_select,options,linked_category_ids,linked_item_ids,active,sort_order
-  ) values ('fruit-edit-test','sweezypop','Fruit','Frucht','single',true,1,1,$1::jsonb,array['food'],'{}',true,99)`,[JSON.stringify(originalOptions)]);
+  ) values ('fruit-edit-test','bahloul-grill','Fruit','Frucht','single',true,1,1,$1::jsonb,array['food'],'{}',true,99)`,[JSON.stringify(originalOptions)]);
   const before=(await db.query(`select id,restaurant_id,name_en,name_de,mode,required,min_select,max_select,options,
     linked_category_ids,linked_item_ids,active,sort_order from product_option_groups where id='fruit-edit-test'`)).rows[0];
   const added={id:'fruit-5',name:{en:'Kiwi',de:'Kiwi'},priceDelta:1.5,available:true};
   const after={...before,options:[...before.options,added]};
-  await db.query("select save_catalog_changes('sweezypop',$1::jsonb)",[JSON.stringify([{table:'product_option_groups',id:before.id,before,after}])]);
+  await db.query("select save_catalog_changes('bahloul-grill',$1::jsonb)",[JSON.stringify([{table:'product_option_groups',id:before.id,before,after}])]);
   const savedOptions=(await db.query("select options from product_option_groups where id='fruit-edit-test'")).rows[0].options;
   assert.deepEqual(savedOptions.slice(0,4),originalOptions);
   assert.deepEqual(savedOptions[4],added);
@@ -415,10 +417,10 @@ test('editing a reusable option group preserves old options and atomically adds 
 
 test('deleting catalog rows removes stale reusable option group links',async()=>{
   await db.query("select set_config('test.uid',$1,false)",[admin]);
-  await db.exec(`insert into categories(id,restaurant_id,name_en,name_de) values ('link-cleanup-category','sweezypop','Temporary','Temporär');
-    insert into menu_items(id,restaurant_id,category_id,name_en,name_de,price) values ('link-cleanup-item','sweezypop','link-cleanup-category','Temporary','Temporär',1);
+  await db.exec(`insert into categories(id,restaurant_id,name_en,name_de) values ('link-cleanup-category','bahloul-grill','Temporary','Temporär');
+    insert into menu_items(id,restaurant_id,category_id,name_en,name_de,price) values ('link-cleanup-item','bahloul-grill','link-cleanup-category','Temporary','Temporär',1);
     insert into product_option_groups(id,restaurant_id,name_en,name_de,mode,required,min_select,max_select,options,linked_category_ids,linked_item_ids)
-    values ('link-cleanup-group','sweezypop','Cleanup','Cleanup','single',true,1,1,'[{"id":"one","name":{"en":"One","de":"Eins"},"priceDelta":0,"available":true}]'::jsonb,array['link-cleanup-category'],array['link-cleanup-item']);
+    values ('link-cleanup-group','bahloul-grill','Cleanup','Cleanup','single',true,1,1,'[{"id":"one","name":{"en":"One","de":"Eins"},"priceDelta":0,"available":true}]'::jsonb,array['link-cleanup-category'],array['link-cleanup-item']);
     delete from menu_items where id='link-cleanup-item';
     delete from categories where id='link-cleanup-category';`);
   const group=(await db.query("select linked_category_ids,linked_item_ids from product_option_groups where id='link-cleanup-group'")).rows[0];

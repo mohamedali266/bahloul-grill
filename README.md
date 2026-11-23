@@ -1,4 +1,4 @@
-# Sweezypop Digital Menu
+# Bahloul Grill Digital Menu
 
 Restaurant QR menu app with:
 
@@ -24,7 +24,7 @@ npm run dev
 ```bash
 VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_ANON_KEY=your_anon_key
-VITE_RESTAURANT_SLUG=sweezypop
+VITE_RESTAURANT_SLUG=bahloul-grill
 VITE_MENU_PUBLIC_URL=https://your-vercel-domain.vercel.app/
 ```
 
@@ -46,18 +46,20 @@ dist
 2. In Supabase SQL Editor, run `supabase/schema.sql`.
 3. Run `supabase/seed.sql` to insert the default restaurant, categories, items, and opening hours.
 4. Create users in Supabase Authentication.
-5. Insert matching rows in `profiles` with each user's `auth_user_id`, `restaurant_id = 'sweezypop'`, and role `admin` or `owner`.
+5. Insert matching rows in `profiles` with each user's `auth_user_id`, `restaurant_id = 'bahloul-grill'`, and role `admin` or `owner`.
 6. Copy `.env.example` to `.env.local`.
 7. Add:
 
 ```bash
 VITE_SUPABASE_URL=your_project_url
 VITE_SUPABASE_ANON_KEY=your_anon_key
-VITE_RESTAURANT_SLUG=sweezypop
+VITE_RESTAURANT_SLUG=bahloul-grill
 VITE_MENU_PUBLIC_URL=https://your-vercel-domain.vercel.app/
 ```
 
 When Supabase variables are configured, the public menu reads restaurant, categories, items, and opening hours from Supabase. Customer orders are inserted from the public menu. Owner/admin changes sync back to Supabase after authenticated login. Without Supabase variables, the app falls back to local demo data and localStorage.
+
+Use a dedicated Supabase project for Bahloul Grill. For web push, set VITE_VAPID_PUBLIC_KEY in the app and configure the matching VAPID credentials and VAPID_SUBJECT in the send-order-push Edge Function.
 
 ## Production security
 
@@ -68,6 +70,12 @@ When Supabase variables are configured, the public menu reads restaurant, catego
 
 ## Notes
 
-- The GitHub repository was empty when cloned, so this implementation is a fresh Vite app.
+- Replace the demo menu and opening hours with the restaurant menu and hours before launch.
 - Images in the menu are CSS-generated visual food cards to keep the free deployment lightweight.
 - Uploaded images are currently stored as data URLs in app state. For heavier production usage, add Supabase Storage buckets and store image URLs instead.
+
+## Catalog-only mode
+
+Bahloul Grill runs in catalog-only mode by default. Guests can browse the menu. Owners and admins can use /#login to manage items and categories with a configured Supabase project.
+
+Set VITE_CATALOG_ONLY=false and rebuild to restore the full app. This setting controls the website and its service worker. It does not change Supabase API permissions.

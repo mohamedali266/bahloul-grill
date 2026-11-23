@@ -1,5 +1,5 @@
 .pos {
-  --pos-bg: var(--app-bg, #fff7fb);
+  --pos-bg: var(--app-bg, #fff6e9);
   --pos-surface: var(--surface, #fff);
   --pos-text: var(--text, #211b33);
   --pos-muted: var(--muted, #756a80);
@@ -71,7 +71,7 @@
   overflow: hidden;
   border: 0;
   border-radius: 0;
-  background: var(--pos-bg, #fff7fb);
+  background: var(--pos-bg, #fff6e9);
   color: var(--pos-text, #211b33);
 }
 
