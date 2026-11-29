@@ -248,6 +248,7 @@ function SocialAppIcon({ link }: { link: SocialLink }) {
 }
 
 function BrandMark({ theme }: { theme: ThemeSettings }) {
+  if (!theme.logoUrl) return <span className="brand-wordmark">{theme.logoText || theme.siteName}</span>;
   const logoUrl = theme.logoUrl || brandLogoUrl;
   return (
     <span className="brand-mark has-image">
@@ -2032,7 +2033,7 @@ function Dashboard(props: {
   const revenue = todaysOrders.reduce((sum, order) => sum + order.total, 0);
   const [qrDataUrl, setQrDataUrl] = useState('');
   const [selectedSection, setActiveSection] = useState<DashboardSection>(catalogOnly ? 'items' : 'overview');
-  const catalogSections: DashboardSection[] = props.mode === 'admin' ? ['items', 'categories', 'users', 'footer'] : ['items', 'categories'];
+  const catalogSections: DashboardSection[] = props.mode === 'admin' ? ['items', 'categories', 'appearance', 'users', 'footer'] : ['items', 'categories', 'appearance'];
   const activeSection = catalogOnly && !catalogSections.includes(selectedSection) ? 'items' : selectedSection;
   const [sidebarExpanded, setSidebarExpanded] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);

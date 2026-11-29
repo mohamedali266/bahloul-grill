@@ -249,7 +249,8 @@ button {
 .top-nav {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 60;
+  min-height: 92px;
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 18px;
@@ -289,6 +290,15 @@ button {
   color: white;
   background: linear-gradient(135deg, var(--primary), var(--lavender));
   box-shadow: 0 12px 24px color-mix(in srgb, var(--primary), transparent 72%);
+}
+
+.brand-wordmark {
+  display: inline-block;
+  color: var(--text);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
 }
 
 .brand-mark img {
@@ -1393,14 +1403,14 @@ button {
 
 .dashboard-sidebar {
   position: sticky;
-  top: 86px;
+  top: 112px;
   display: grid;
   grid-auto-rows: min-content;
   gap: 3px;
   align-self: start;
   z-index: 42;
   width: 68px;
-  height: calc(100dvh - 104px);
+  height: calc(100dvh - 140px);
   padding: 8px 7px;
   overflow-x: hidden;
   overflow-y: hidden;
@@ -2115,7 +2125,7 @@ button {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 100;
   display: grid;
   place-items: center;
   padding: 24px;

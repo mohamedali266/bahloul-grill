@@ -785,7 +785,14 @@ export interface AdminUserPayload {
 
 async function invokeEdgeFunction<T>(name: string, body: object): Promise<T> {
   if (!supabase) throw new Error('Supabase is not configured.');
-  const { data, error } = await supabase.functions.invoke(name, { body });
+  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+  if (sessionError || !sessionData.session) throw new Error('Your session has expired. Sign out and sign in again.');
+  const { error: userError } = await supabase.auth.getUser();
+  if (userError) throw new Error('Your session has expired. Sign out and sign in again.');
+  const { data, error } = await supabase.functions.invoke(name, {
+    body,
+    headers: { Authorization: `Bearer ${sessionData.session.access_token}` },
+  });
   if (!error) return data as T;
 
   const response = (error as { context?: Response }).context;
@@ -823,7 +830,12 @@ export async function deleteAdminUser(profileId: string) {
 
 export async function completeTemporaryPasswordChange(password: string) {
   if (!isSupabaseConfigured || !supabase) throw new Error('Supabase is not configured.');
+  const { data } = await supabase.auth.getUser();
+  const email = data.user?.email;
+  if (!email) throw new Error('Your session has expired. Sign out and sign in again.');
   await invokeEdgeFunction<{ ok?: boolean }>('complete-password-change', { password });
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) throw new Error('Password changed. Sign out and sign in with your new password.');
 }
 
 function shiftFromRow(value: Record<string, unknown>): StaffShift {
