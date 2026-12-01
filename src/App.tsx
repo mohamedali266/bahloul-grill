@@ -1,9 +1,9 @@
+import { MenuQrCode } from './MenuQrCode';
 import LoaderScreen from './LoaderScreen';
 import { catalogOnly } from './features';
 import { Component, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, DragEvent, ErrorInfo, FormEvent, PointerEvent as ReactPointerEvent, ReactNode, SyntheticEvent } from 'react';
 import { createPortal } from 'react-dom';
-import QRCode from 'qrcode';
 import JSZip from 'jszip';
 import { PointOfSale, OrderReceipt } from './PointOfSale';
 import { OrdersWorkspace } from './OrdersWorkspace';
@@ -29,7 +29,6 @@ import {
   ClipboardList,
   Copyright,
   CircleUserRound,
-  Download,
   Edit3,
   FileSpreadsheet,
   GripVertical,
@@ -86,7 +85,7 @@ import { isSupabaseConfigured, supabase } from './supabase';
 import type { AppUser, CartLine, Category, Locale, MenuItem, MenuLayout, OpeningHour, Order, ProductSelection, ProductSize, SharedOptionGroup, SocialLink, ThemeSettings, UserRole } from './types';
 
 type View = 'menu' | 'login' | 'owner' | 'admin' | 'staff' | 'cashier' | 'password-change';
-type DashboardSection = 'overview' | 'pos' | 'items' | 'option-groups' | 'categories' | 'offers' | 'appearance' | 'reviews' | 'footer' | 'hours' | 'orders' | 'staff-guide' | 'staff' | 'users';
+type DashboardSection = 'qr' | 'overview' | 'pos' | 'items' | 'option-groups' | 'categories' | 'offers' | 'appearance' | 'reviews' | 'footer' | 'hours' | 'orders' | 'staff-guide' | 'staff' | 'users';
 type AppearanceTab = 'brand' | 'colors' | 'layout' | 'contact' | 'qr';
 
 type BeforeInstallPromptEvent = Event & {
@@ -1990,18 +1989,13 @@ function Dashboard(props: {
 }) {
   const todaysOrders = todayOrders(props.orders);
   const revenue = todaysOrders.reduce((sum, order) => sum + order.total, 0);
-  const [qrDataUrl, setQrDataUrl] = useState('');
   const [selectedSection, setActiveSection] = useState<DashboardSection>(catalogOnly ? 'items' : 'overview');
-  const catalogSections: DashboardSection[] = props.mode === 'admin' ? ['items', 'categories', 'appearance', 'users', 'footer'] : ['items', 'categories', 'appearance'];
+  const catalogSections: DashboardSection[] = props.mode === 'admin' ? ['items', 'categories', 'appearance', 'qr', 'users', 'footer'] : ['items', 'categories', 'appearance', 'qr'];
   const activeSection = catalogOnly && !catalogSections.includes(selectedSection) ? 'items' : selectedSection;
   const [sidebarExpanded, setSidebarExpanded] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [draggedCategoryId, setDraggedCategoryId] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (catalogOnly) return;
-    QRCode.toDataURL(props.theme.menuUrl, { width: 220, margin: 2, color: { dark: '#1d1a2e', light: '#ffffff' } }).then(setQrDataUrl);
-  }, [props.theme.menuUrl]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2031,6 +2025,7 @@ function Dashboard(props: {
     { id: 'option-groups', label: props.locale === 'de' ? 'Optionsgruppen' : 'Option groups', icon: ListPlus },
     { id: 'categories', label: t(props.locale, 'manageCategories'), icon: List },
     { id: 'offers', label: t(props.locale, 'offers'), icon: BadgeDollarSign },
+    { id: 'qr', label: t(props.locale, 'qrCode'), icon: QrCode },
     { id: 'appearance', label: t(props.locale, 'appearance'), icon: Palette },
     { id: 'reviews', label: props.locale === 'de' ? 'Bewertungen' : 'Reviews', icon: MessageCircle },
     { id: 'hours', label: t(props.locale, 'hours'), icon: CalendarClock },
@@ -2201,13 +2196,6 @@ function Dashboard(props: {
     }
   };
 
-  const downloadQrCode = () => {
-    if (!qrDataUrl) return;
-    const link = document.createElement('a');
-    link.href = qrDataUrl;
-    link.download = `${props.theme.siteName.toLowerCase().replace(/\s+/g, '-')}-menu-qr.png`;
-    link.click();
-  };
 
   const activeLabel = sidebarItems.find((item) => item.id === activeSection)?.label || t(props.locale, 'dashboard');
   const mobilePrimarySections: DashboardSection[] = ['overview', 'items', 'categories', 'orders'];
@@ -2287,18 +2275,7 @@ function Dashboard(props: {
                 <StatCard label={t(props.locale, 'totalCategories')} value={String(props.categories.length)} icon={<List />} />
               </section>
               <section className="dashboard-grid one-card">
-                <div className="dashboard-card qr-card">
-                  <div className="section-head">
-                    <h2>{t(props.locale, 'qrCode')}</h2>
-                    <QrCode size={21} />
-                  </div>
-                  {qrDataUrl && <img src={qrDataUrl} alt="Generated QR code for the public menu" />}
-                  <input value={props.theme.menuUrl} onChange={(event) => props.setTheme({ ...props.theme, menuUrl: event.target.value })} />
-                  <button className="small-action full-width" onClick={downloadQrCode}>
-                    <Download size={16} />
-                    {t(props.locale, 'downloadQr')}
-                  </button>
-                </div>
+                <MenuQrCode locale={props.locale} menuUrl={props.theme.menuUrl || configuredMenuUrl} siteName={props.theme.siteName} onMenuUrlChange={(menuUrl) => props.setTheme({ ...props.theme, menuUrl })} />
               </section>
               <section className="dashboard-card">
                 <div className="section-head">
@@ -2313,6 +2290,8 @@ function Dashboard(props: {
               </section>
             </>
           )}
+
+          {activeSection === 'qr' && <MenuQrCode locale={props.locale} menuUrl={props.theme.menuUrl || configuredMenuUrl} siteName={props.theme.siteName} />}
 
           {activeSection === 'pos' && <PointOfSale items={props.items} categories={props.categories} theme={props.theme} locale={props.locale} onCreated={(order) => props.setOrders([order,...props.orders])} />}
           {activeSection === 'items' && (

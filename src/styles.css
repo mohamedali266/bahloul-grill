@@ -2558,7 +2558,14 @@ button {
   display: block;
   width: min(220px, 100%);
   margin: 4px auto 14px;
-  border-radius: 16px;
+  height: auto;
+  border-radius: 0;
+}
+
+.qr-menu-link {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
 .table-head,
