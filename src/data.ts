@@ -28,12 +28,12 @@ export const defaultTheme: ThemeSettings = {
   faviconUrl: '',
   menuUrl: import.meta.env.VITE_MENU_PUBLIC_URL || window.location.origin,
   socialLinks: [
-    { id: 'instagram', platform: 'instagram', label: 'Instagram', url: '', active: false },
+    { id: 'instagram', platform: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/majedbahloul/', active: true },
     { id: 'facebook', platform: 'facebook', label: 'Facebook', url: '', active: false },
-    { id: 'tiktok', platform: 'tiktok', label: 'TikTok', url: '', active: false },
+    { id: 'tiktok', platform: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@grillbahloul1', active: true },
   ],
   phoneCountryCode: '+49',
-  phoneNumber: '',
+  phoneNumber: '178 1797146',
   reviewsVisible: true,
   footerCopyright: {
     en: '© 2026 Bahloul Grill. All rights reserved.',

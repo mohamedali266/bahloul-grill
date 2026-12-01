@@ -5,13 +5,19 @@ insert into restaurants (
   name,
   public_slug,
   logo_text,
-  menu_url
+  menu_url,
+  phone_country_code,
+  phone_number,
+  social_links
 ) values (
   'bahloul-grill',
   'Bahloul Grill',
   'bahloul-grill',
   'Bahloul Grill',
-  null
+  null,
+  '+49',
+  '178 1797146',
+  '[{"id":"instagram","platform":"instagram","label":"Instagram","url":"https://www.instagram.com/majedbahloul/","active":true},{"id":"tiktok","platform":"tiktok","label":"TikTok","url":"https://www.tiktok.com/@grillbahloul1","active":true}]'::jsonb
 ) on conflict (id) do update set
   name = excluded.name,
   public_slug = excluded.public_slug,

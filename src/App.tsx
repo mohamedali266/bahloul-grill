@@ -40,6 +40,7 @@ import {
   ListPlus,
   LogIn,
   LogOut,
+  MapPin,
   Menu,
   MessageCircle,
   Minus,
@@ -1527,6 +1528,14 @@ function MenuPage(props: {
       </section>
 
       <ContactStrip locale={props.locale} theme={props.theme} />
+
+      <section className="restaurant-details" aria-label={props.locale === 'de' ? 'Adresse und Catering' : 'Address and catering'}>
+        <a href="https://www.google.com/maps/search/?api=1&query=Karl-Marx-Stra%C3%9Fe%20241%2C%2012057%20Berlin" target="_blank" rel="noreferrer">
+          <MapPin size={20} aria-hidden="true" />
+          <span>Karl-Marx-Straße 241, 12057 Berlin</span>
+        </a>
+        <p><ChefHat size={20} aria-hidden="true" /><span>{props.locale === 'de' ? 'Catering-Service für alle Anlässe' : 'Catering for all occasions'}</span></p>
+      </section>
 
       {!catalogOnly && !props.notificationsEnabled && !props.notificationPromptDismissed && !props.trackedOrder && (
         <section className="menu-notification-prompt" role="status">
