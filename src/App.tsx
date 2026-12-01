@@ -1,5 +1,6 @@
+import LoaderScreen from './LoaderScreen';
 import { catalogOnly } from './features';
-import { Component, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Component, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, DragEvent, ErrorInfo, FormEvent, PointerEvent as ReactPointerEvent, ReactNode, SyntheticEvent } from 'react';
 import { createPortal } from 'react-dom';
 import QRCode from 'qrcode';
@@ -96,7 +97,6 @@ type BeforeInstallPromptEvent = Event & {
 const currency = euro;
 const vapidPublicKey = import.meta.env.VITE_VAPID_PUBLIC_KEY;
 const brandLogoUrl = '/brand/bahloul-grill-logo.png';
-const loaderLogoUrl = '/brand/bahloul-grill-logo.png';
 const brandAppIcon512Url = '/brand/bahloul-grill-icon-512.png';
 const brandAppIcon192Url = '/brand/bahloul-grill-icon-192.png';
 const brandFaviconUrl = '/brand/bahloul-grill-icon-64.png';
@@ -1214,60 +1214,6 @@ function App() {
     <AppErrorBoundary>
       <AppContent />
     </AppErrorBoundary>
-  );
-}
-
-function LoaderScreen({ ready, onComplete }: { ready: boolean; onComplete: () => void }) {
-  const [leaving, setLeaving] = useState(false);
-  const [logoLoaded, setLogoLoaded] = useState(false);
-  const completed = useRef(false);
-  const timers = useRef<number[]>([]);
-  const logoLoadedAt = useRef<number | null>(null);
-  const onCompleteRef = useRef(onComplete);
-
-  useEffect(() => {
-    onCompleteRef.current = onComplete;
-  }, [onComplete]);
-
-  const finish = useCallback((delay: number) => {
-    if (completed.current) return;
-    completed.current = true;
-    timers.current.push(window.setTimeout(() => {
-      setLeaving(true);
-      timers.current.push(window.setTimeout(() => onCompleteRef.current(), 360));
-    }, delay));
-  }, []);
-
-  useEffect(() => {
-    if (!ready || !logoLoaded || logoLoadedAt.current === null) return;
-    const remainingCycle = Math.max(0, 1_500 - (performance.now() - logoLoadedAt.current));
-    const timer = window.setTimeout(() => finish(0), remainingCycle);
-    return () => window.clearTimeout(timer);
-  }, [finish, logoLoaded, ready]);
-
-  useEffect(() => {
-    const activeTimers = timers.current;
-    return () => activeTimers.forEach(window.clearTimeout);
-  }, []);
-
-  return (
-    <div className={`app-loader${leaving ? ' is-leaving' : ''}`} role="status" aria-label="Loading Bahloul Grill">
-      <div className="app-loader-logo">
-        <img
-          src={loaderLogoUrl}
-          alt="Bahloul Grill"
-          onLoad={() => {
-            logoLoadedAt.current = performance.now();
-            setLogoLoaded(true);
-          }}
-          onError={() => {
-            logoLoadedAt.current = performance.now() - 1_500;
-            setLogoLoaded(true);
-          }}
-        />
-        <span className="app-loader-shine" aria-hidden="true" />
-      </div>
-    </div>
   );
 }
 

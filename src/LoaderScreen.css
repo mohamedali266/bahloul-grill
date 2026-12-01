@@ -1,0 +1,126 @@
+#albahloul-loader, #albahloul-loader * { margin: 0; padding: 0; box-sizing: border-box; }
+#albahloul-loader { --gold: #d9a441; --gold-light: #ffe9a8; --size: min(78vmin, 520px); }
+  /* ===== Loader overlay ===== */
+  #albahloul-loader {
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: clamp(18px, 4vmin, 36px);
+    background: radial-gradient(circle at 50% 45%, #1a1308 0%, #000 65%);
+    transition: opacity .9s ease, visibility .9s ease, transform .9s ease;
+  }
+  #albahloul-loader.done { opacity: 0; visibility: hidden; transform: scale(1.06); }
+
+  /* ===== Logo stage ===== */
+  #albahloul-loader .stage {
+    position: relative;
+    width: var(--size); height: var(--size);
+    display: grid; place-items: center;
+  }
+
+  /* هالة ذهبية بتنبض ورا اللوجو */
+  #albahloul-loader .halo {
+    position: absolute; inset: -6%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(217,164,65,.35) 0%, rgba(217,164,65,0) 65%);
+    animation: albahloul-pulse 2.6s ease-in-out infinite;
+  }
+
+  /* حلقة ضوء بتلف حوالين اللوجو */
+  #albahloul-loader .ring {
+    position: absolute; inset: -2.5%;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0 70%, var(--gold) 85%, var(--gold-light) 100%);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+    opacity: 0;
+    animation: albahloul-spin 2.2s linear infinite, albahloul-fadeIn .8s .6s forwards;
+  }
+
+  /* اللوجو: ظهور دائري + تكبير بسيط + طفو
+     (من غير border-radius عشان ذيول الشريط ما تتقصش) */
+  #albahloul-loader .logo-wrap {
+    position: relative;
+    width: 100%; height: 100%;
+    clip-path: circle(0% at 50% 50%);
+    animation: albahloul-reveal 1.4s cubic-bezier(.22,.9,.3,1) .2s forwards,
+               albahloul-float 4s ease-in-out 1.8s infinite;
+  }
+  #albahloul-loader .logo-wrap img {
+    width: 100%; height: 100%; display: block; object-fit: contain;
+    transform: scale(1.25) rotate(-6deg);
+    animation: albahloul-settle 1.6s cubic-bezier(.22,.9,.3,1) .2s forwards;
+  }
+
+  /* لمعة ذهبية بتعدي على شكل اللوجو بس (القناع هو اللوجو نفسه) */
+  #albahloul-loader .logo-wrap::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(115deg,
+      transparent 35%, rgba(255,233,168,.75) 50%, transparent 65%);
+    background-size: 250% 100%;
+    background-position: 150% 0;
+    -webkit-mask: url("/brand/albahloul/logo-512.webp") center / contain no-repeat;
+            mask: url("/brand/albahloul/logo-512.webp") center / contain no-repeat;
+    mix-blend-mode: soft-light;
+    animation: albahloul-shimmer 2.6s ease-in-out 1.6s infinite;
+  }
+
+  /* بخار طالع من الكلوش (على شمال اللوجو) */
+  #albahloul-loader .steam {
+    position: absolute; left: 21.5%; top: 15%;
+    width: 8%; height: 25%;
+    pointer-events: none;
+  }
+  #albahloul-loader .steam i {
+    position: absolute; bottom: 0; left: 50%;
+    width: 38%; height: 70%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,233,168,.55), rgba(255,233,168,0) 70%);
+    filter: blur(5px);
+    opacity: 0;
+    animation: albahloul-steam 2.8s ease-out infinite;
+  }
+  #albahloul-loader .steam i:nth-child(2) { animation-delay: .9s; left: 30%; }
+  #albahloul-loader .steam i:nth-child(3) { animation-delay: 1.8s; left: 70%; }
+
+  /* ===== Progress ===== */
+  #albahloul-loader .progress {
+    width: min(60vmin, 360px);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    opacity: 0; animation: albahloul-fadeIn .8s 1.2s forwards;
+  }
+  #albahloul-loader .bar {
+    width: 100%; height: 5px; border-radius: 99px;
+    background: rgba(217,164,65,.18); overflow: hidden;
+  }
+  #albahloul-loader .bar span {
+    display: block; height: 100%; width: 0%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #a8741a, var(--gold), var(--gold-light));
+    box-shadow: 0 0 12px rgba(217,164,65,.8);
+    transition: width .25s ease-out;
+  }
+  #albahloul-loader .label {
+    font: 600 13px/1 Georgia, "Times New Roman", serif;
+    letter-spacing: .25em; text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ===== Keyframes ===== */
+  @keyframes albahloul-reveal  { to { clip-path: circle(75% at 50% 50%); } }
+  @keyframes albahloul-settle  { to { transform: scale(1) rotate(0); } }
+  @keyframes albahloul-float   { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes albahloul-spin    { to { transform: rotate(360deg); } }
+  @keyframes albahloul-pulse   { 0%,100% { opacity: .55; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.05); } }
+  @keyframes albahloul-shimmer { 0% { background-position: 150% 0; } 60%,100% { background-position: -50% 0; } }
+  @keyframes albahloul-fadeIn  { to { opacity: 1; } }
+  @keyframes albahloul-steam {
+    0%   { opacity: 0; transform: translate(0, 0) scale(.6); }
+    25%  { opacity: .9; }
+    100% { opacity: 0; transform: translate(14px, -120%) scale(1.6); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #albahloul-loader *, #albahloul-loader *::before, #albahloul-loader *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  }
+
