@@ -1,9 +1,11 @@
 /* global self, caches, fetch, URL, Response */
 
 const catalogOnly = new URL(self.location.href).searchParams.has('catalog-only');
-const CACHE_NAME = 'bahloul-grill-static-v14';
+const CACHE_NAME = 'bahloul-grill-static-v15';
 const CORE_ASSETS = [
   '/',
+  '/brand/hero-albahloul.webp',
+  '/brand/hero-albahloul@2x.webp',
   '/brand/albahloul/logo-512.webp',
   '/brand/albahloul/logo-1024.webp',
   '/brand/albahloul/logo-fallback.png',

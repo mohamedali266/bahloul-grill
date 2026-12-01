@@ -1506,6 +1506,19 @@ function MenuPage(props: {
   return (
     <main className="menu-shell">
       <section className="menu-hero">
+        <picture className="hero-art">
+          <source media="(max-width: 760px)" srcSet="/brand/hero-albahloul.webp" />
+          <img
+            src="/brand/hero-albahloul.webp"
+            srcSet="/brand/hero-albahloul.webp 1672w, /brand/hero-albahloul@2x.webp 3344w"
+            sizes="(max-width: 760px) 100vw, (max-width: 1440px) 92vw, 1344px"
+            width={1672}
+            height={941}
+            fetchPriority="high"
+            decoding="async"
+            alt={props.locale === 'de' ? 'Restaurant Al Bahloul – orientalische Spezialitäten von Chef Majed Bahloul' : 'Restaurant Al Bahloul – Middle Eastern specialties by Chef Majed Bahloul'}
+          />
+        </picture>
         <div className="hero-controls">
           <span className="eyebrow">{today ? `${props.locale === 'de' ? 'Heute' : 'Today'} ${today.open}–${today.close}` : props.locale === 'de' ? 'Heute geschlossen' : 'Closed today'}</span>
           <a href="#menu-list" className="primary-action">
