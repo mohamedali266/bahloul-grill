@@ -66,7 +66,8 @@
       "price": 60,
       "imageStyle": "grill",
       "available": true,
-      "sortOrder": 1
+      "sortOrder": 1,
+      "imageUrl": "/menu-images/bahloul/refresh-20261205/lamb-skewers-kilo.webp"
     },
     {
       "id": "bahloul-menu-02",
@@ -723,7 +724,8 @@
       "price": 4,
       "imageStyle": "grill",
       "available": true,
-      "sortOrder": 40
+      "sortOrder": 40,
+      "imageUrl": "/menu-images/bahloul/refresh-20261205/fries-plate.webp"
     },
     {
       "id": "bahloul-menu-58",
