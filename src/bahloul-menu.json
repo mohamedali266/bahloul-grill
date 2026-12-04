@@ -149,7 +149,8 @@
       "price": 55,
       "imageStyle": "grill",
       "available": true,
-      "sortOrder": 6
+      "sortOrder": 6,
+      "imageUrl": "/menu-images/bahloul/refresh-20261205/mixed-kofta-kilo.webp"
     },
     {
       "id": "bahloul-menu-07",
