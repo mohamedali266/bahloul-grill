@@ -401,7 +401,8 @@
       "price": 18,
       "imageStyle": "grill",
       "available": true,
-      "sortOrder": 21
+      "sortOrder": 21,
+      "imageUrl": "/menu-images/bahloul/refresh-20261204-extra/lamb-head.webp"
     },
     {
       "id": "bahloul-menu-30",
@@ -569,7 +570,8 @@
       "price": 7,
       "imageStyle": "grill",
       "available": true,
-      "sortOrder": 31
+      "sortOrder": 31,
+      "imageUrl": "/menu-images/bahloul/refresh-20261204-extra/lamb-liver-sandwich.webp"
     },
     {
       "id": "bahloul-menu-44",
@@ -636,7 +638,8 @@
       "price": 4,
       "imageStyle": "grill",
       "available": true,
-      "sortOrder": 35
+      "sortOrder": 35,
+      "imageUrl": "/menu-images/bahloul/refresh-20261204-extra/fries-sandwich.webp"
     },
     {
       "id": "bahloul-menu-49",
@@ -652,7 +655,8 @@
       "price": 8,
       "imageStyle": "grill",
       "available": true,
-      "sortOrder": 36
+      "sortOrder": 36,
+      "imageUrl": "/menu-images/bahloul/refresh-20261204-extra/lamb-head-sandwich.webp"
     },
     {
       "id": "bahloul-menu-50",
@@ -668,7 +672,8 @@
       "price": 7,
       "imageStyle": "grill",
       "available": true,
-      "sortOrder": 37
+      "sortOrder": 37,
+      "imageUrl": "/menu-images/bahloul/refresh-20261204-extra/lamb-tongue-sandwich.webp"
     },
     {
       "id": "bahloul-menu-55",
