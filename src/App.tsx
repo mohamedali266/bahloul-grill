@@ -1,4 +1,5 @@
 import { MenuQrCode } from './MenuQrCode';
+import { eveningContact, getContactShift } from './contactShifts';
 import LoaderScreen from './LoaderScreen';
 import { catalogOnly } from './features';
 import { Component, useEffect, useMemo, useRef, useState } from 'react';
@@ -1606,9 +1607,27 @@ function MenuPage(props: {
 
 function ContactStrip({ locale, theme }: { locale: Locale; theme: ThemeSettings }) {
   const [socialOpen, setSocialOpen] = useState(false);
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    let timer = 0;
+    const update = () => {
+      setNow(new Date());
+      window.clearTimeout(timer);
+      timer = window.setTimeout(update, 60_000 - Date.now() % 60_000);
+    };
+    update();
+    window.addEventListener('focus', update);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('focus', update);
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, []);
+  const shift = getContactShift(now);
   const activeLinks = (theme.socialLinks || []).filter((link) => link.active && link.label.trim() && link.url.trim());
-  const phoneNumber = theme.phoneNumber || '';
-  const phoneCountryCode = theme.phoneCountryCode || defaultTheme.phoneCountryCode;
+  const phoneNumber = shift === 'evening' ? eveningContact.phoneNumber : theme.phoneNumber || '';
+  const phoneCountryCode = shift === 'evening' ? eveningContact.countryCode : theme.phoneCountryCode || defaultTheme.phoneCountryCode;
   const hasPhone = Boolean(phoneNumber.trim());
   const displayPhone = hasPhone ? `${phoneCountryCode} ${phoneNumber}`.trim() : '';
   const callHref = hasPhone ? `tel:${normalizeContactNumber(phoneCountryCode, phoneNumber)}` : undefined;
@@ -1633,19 +1652,23 @@ function ContactStrip({ locale, theme }: { locale: Locale; theme: ThemeSettings 
       ) : null}
 
       {hasPhone ? (
-        <div className="phone-strip">
+        <div className="phone-strip" aria-live="polite">
           <span>
-            <strong>{displayPhone}</strong>
-            <small>{t(locale, 'restaurantPhone')}</small>
+            <strong>{shift === 'closed' ? (locale === 'de' ? 'Kontakt ab 10:00 Uhr' : 'Contact from 10:00') : displayPhone}</strong>
+            <small>{shift === 'closed'
+              ? (locale === 'de' ? 'Telefon & WhatsApp · Berliner Zeit' : 'Phone & WhatsApp · Berlin time')
+              : shift === 'morning'
+                ? (locale === 'de' ? 'Frühschicht · 10:00–16:00' : 'Morning shift · 10:00–16:00')
+                : (locale === 'de' ? 'Abendschicht · 16:00–00:00' : 'Evening shift · 16:00–00:00')}</small>
           </span>
-          <div>
+          {shift !== 'closed' && <div>
             <a className="contact-icon-button" href={callHref} aria-label={t(locale, 'callRestaurant')}>
               <PhoneCall size={18} />
             </a>
             <a className="contact-icon-button whatsapp" href={whatsappHref} target="_blank" rel="noreferrer" aria-label={t(locale, 'openWhatsapp')}>
               <img src="/social-icons/whatsapp.svg" alt="" aria-hidden="true" />
             </a>
-          </div>
+          </div>}
         </div>
       ) : null}
 
