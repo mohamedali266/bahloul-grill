@@ -166,7 +166,8 @@
       "price": 40,
       "imageStyle": "grill",
       "available": true,
-      "sortOrder": 7
+      "sortOrder": 7,
+      "imageUrl": "/menu-images/bahloul/refresh-20261205/chicken-wings-kilo.webp"
     },
     {
       "id": "bahloul-menu-15",
