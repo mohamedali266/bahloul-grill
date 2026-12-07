@@ -1877,7 +1877,7 @@ function MenuCard({ item, locale, layout, onAdd }: { item: MenuItem; locale: Loc
         {item.badge && <span>{item.badge[locale]}</span>}
       </div>
       <div className="menu-card-body">
-        <h3 className="menu-item-title"><span className="menu-item-number" aria-label={`${locale === 'de' ? 'Artikelnummer' : 'Item number'} ${menuItemNumber(item)}`}>{menuItemNumber(item)}</span><span>{item.name[locale]}</span></h3>
+        <h3 className="menu-item-title"><span className="menu-item-name">{item.name[locale]}</span><span className="menu-item-number" aria-label={`${locale === 'de' ? 'Artikelnummer' : 'Item number'} ${menuItemNumber(item)}`}>{menuItemNumber(item)}</span></h3>
         <p>{itemDescription(item, locale)}</p>
         <div className="card-footer">
           <strong>{customizable && <small>{locale === 'de' ? 'Ab ' : 'From '}</small>}{currency.format(item.price)}</strong>

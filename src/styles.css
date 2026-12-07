@@ -1049,14 +1049,18 @@ button {
 .menu-item-title {
   display: flex;
   align-items: baseline;
+  justify-content: space-between;
   gap: 8px;
 }
 
 .menu-item-number {
   flex: 0 0 auto;
+  margin-left: auto;
   min-width: 2em;
   padding: 3px 6px;
-  border: 1px solid currentColor;
+  border: 1px solid color-mix(in srgb, var(--accent), transparent 35%);
+  background: var(--accent);
+  color: var(--button-text);
   border-radius: 7px;
   font-size: 0.75em;
   line-height: 1.2;
@@ -1064,7 +1068,7 @@ button {
   text-align: center;
 }
 
-.menu-item-title > :last-child {
+.menu-item-name {
   min-width: 0;
   overflow-wrap: anywhere;
 }
