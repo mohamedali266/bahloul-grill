@@ -1,4 +1,5 @@
 import { MenuQrCode } from './MenuQrCode';
+import { menuItemNumber } from './bahloulMenu';
 import { eveningContact, getContactShift } from './contactShifts';
 import LoaderScreen from './LoaderScreen';
 import { catalogOnly } from './features';
@@ -1470,7 +1471,7 @@ function MenuPage(props: {
     return props.items
       .filter((item) => catalogOnly ? item.available : canOrder(item, props.items))
       .filter((item) => props.activeCategory === 'all' || item.categoryId === props.activeCategory)
-      .filter((item) => `${item.name[props.locale]} ${item.description[props.locale]}`.toLowerCase().includes(props.query.toLowerCase()))
+      .filter((item) => `${menuItemNumber(item)} ${item.name[props.locale]} ${item.description[props.locale]}`.toLowerCase().includes(props.query.toLowerCase()))
       .sort((a, b) => a.sortOrder - b.sortOrder);
   }, [props.activeCategory, props.items, props.locale, props.query]);
 
@@ -1876,7 +1877,7 @@ function MenuCard({ item, locale, layout, onAdd }: { item: MenuItem; locale: Loc
         {item.badge && <span>{item.badge[locale]}</span>}
       </div>
       <div className="menu-card-body">
-        <h3>{item.name[locale]}</h3>
+        <h3 className="menu-item-title"><span className="menu-item-number" aria-label={`${locale === 'de' ? 'Artikelnummer' : 'Item number'} ${menuItemNumber(item)}`}>{menuItemNumber(item)}</span><span>{item.name[locale]}</span></h3>
         <p>{itemDescription(item, locale)}</p>
         <div className="card-footer">
           <strong>{customizable && <small>{locale === 'de' ? 'Ab ' : 'From '}</small>}{currency.format(item.price)}</strong>

@@ -1046,6 +1046,29 @@ button {
   font-size: 1rem;
 }
 
+.menu-item-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.menu-item-number {
+  flex: 0 0 auto;
+  min-width: 2em;
+  padding: 3px 6px;
+  border: 1px solid currentColor;
+  border-radius: 7px;
+  font-size: 0.75em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.menu-item-title > :last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .menu-card p,
 .muted {
   margin: 0;
