@@ -1,0 +1,222 @@
+{
+  "source": "Arabic labels from the owner-supplied printed menu and naming confirmations; descriptions translated from existing menu content.",
+  "categories": {
+    "grill-kilo": "مشاوي بالكيلو",
+    "teller": "الوجبات",
+    "sandwich": "سندويشات",
+    "warm": "مقبلات ساخنة",
+    "cold": "المقبلات الباردة والسلطات",
+    "drinks": "المشروبات",
+    "offers": "العروض"
+  },
+  "items": {
+    "bahloul-menu-01": {
+      "name": "1 كغ شقف",
+      "description": "لحم غنم، مع حمص ومتبل وسلطة وبندورة مشوية وبصل وخبز."
+    },
+    "bahloul-menu-02": {
+      "name": "1 كغ كباب لحم",
+      "description": "كباب لحم غنم، مع حمص وسلطة وبندورة مشوية وبصل وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-03": {
+      "name": "1 كغ مشاوي مشكل",
+      "description": "شقف غنم وشيش طاووق وكباب، مع حمص وسلطة وبندورة مشوية وبصل وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-04": {
+      "name": "1 كغ كباب جاج",
+      "description": "كباب دجاج، مع حمص وسلطة وبندورة مشوية وبصل وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-05": {
+      "name": "1 كغ شيش طاووق",
+      "description": "شيش طاووق، مع سلطة ملفوف وثوم وبندورة مشوية وبطاطا مقلية."
+    },
+    "bahloul-menu-06": {
+      "name": "1 كغ كباب مشكل",
+      "description": ""
+    },
+    "bahloul-menu-07": {
+      "name": "1 كغ جوانح مشوية",
+      "description": ""
+    },
+    "bahloul-menu-15": {
+      "name": "وجبة شقف",
+      "description": "لحم غنم، مع حمص ومتبل وسلطة وبندورة مشوية وبصل وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-16": {
+      "name": "وجبة كباب لحم",
+      "description": "كباب لحم غنم، مع حمص وسلطة وبندورة مشوية وبصل وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-17": {
+      "name": "وجبة مشاوي مشكل",
+      "description": "شقف غنم وشيش طاووق وكباب، مع حمص وسلطة وبندورة مشوية وبصل وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-18": {
+      "name": "وجبة كباب جاج",
+      "description": "كباب دجاج، مع سلطة وبندورة مشوية وبصل وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-19": {
+      "name": "وجبة شيش طاووق",
+      "description": "شيش طاووق، مع سلطة ملفوف وثوم وبندورة مشوية وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-20": {
+      "name": "وجبة كباب + شقف غنم",
+      "description": ""
+    },
+    "bahloul-menu-21": {
+      "name": "وجبة سودة غنم مشوية",
+      "description": "مع خبز وبطاطا مقلية."
+    },
+    "bahloul-menu-22": {
+      "name": "وجبة سودة غنم مقلية",
+      "description": ""
+    },
+    "bahloul-menu-23": {
+      "name": "وجبة جوانح مشوية",
+      "description": ""
+    },
+    "bahloul-menu-24": {
+      "name": "وجبة فلافل",
+      "description": "فلافل مقلية، مع حمص وسلطة وصوص وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-25": {
+      "name": "وجبة مقالي",
+      "description": "خضار مقلية متنوعة، مع سلطة وصوص وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-26": {
+      "name": "وجبة مقالي مشكلة",
+      "description": "خضار مقلية متنوعة وحلوم وفلافل، مع سلطة وصوص وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-27": {
+      "name": "وجبة حلوم",
+      "description": "جبنة حلوم مقلية، مع سلطة وصوص وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-29": {
+      "name": "وجبة راس خروف",
+      "description": "مع سلطة وصوص وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-30": {
+      "name": "وجبة لسان خروف",
+      "description": "مع سلطة وصوص وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-31": {
+      "name": "وجبة سجقات",
+      "description": "مع سلطة وصوص وخبز وبطاطا مقلية."
+    },
+    "bahloul-menu-32": {
+      "name": "وجبة نخاع مشوي أو مقلي",
+      "description": ""
+    },
+    "bahloul-menu-34": {
+      "name": "ملكية البهلول",
+      "description": "قلوب غنم مشوية وسودة غنم وبيض غنم، مع سلطة وصوص وبطاطا مقلية."
+    },
+    "bahloul-menu-35": {
+      "name": "وجبة رز بلحمة أو جاج",
+      "description": ""
+    },
+    "bahloul-menu-39": {
+      "name": "سندويش شقف",
+      "description": "سيخ شقف غنم، مع حمص ومتبل وسلطة وبندورة مشوية وبصل."
+    },
+    "bahloul-menu-40": {
+      "name": "سندويش كباب",
+      "description": "سيخان من كباب لحم الغنم، مع حمص وسلطة."
+    },
+    "bahloul-menu-41": {
+      "name": "سندويش كباب جاج",
+      "description": "سيخان من كباب الدجاج، مع حمص وسلطة."
+    },
+    "bahloul-menu-42": {
+      "name": "سندويش شيش طاووق",
+      "description": "شيش طاووق، مع سلطة ملفوف ومايونيز وثوم وبندورة مشوية."
+    },
+    "bahloul-menu-43": {
+      "name": "سندويش سودة غنم مشوية",
+      "description": ""
+    },
+    "bahloul-menu-44": {
+      "name": "سندويش فلافل",
+      "description": "فلافل مقلية، مع سلطة وصوص."
+    },
+    "bahloul-menu-45": {
+      "name": "سندويش مقالي",
+      "description": "خضار مقلية متنوعة، مع سلطة وصوص."
+    },
+    "bahloul-menu-47": {
+      "name": "سندويش حلوم",
+      "description": "جبنة حلوم مقلية، مع سلطة وصوص."
+    },
+    "bahloul-menu-48": {
+      "name": "سندويش بطاطا",
+      "description": "بطاطا مقلية، مع سلطة وصوص الثوم."
+    },
+    "bahloul-menu-49": {
+      "name": "سندويش راس خروف",
+      "description": ""
+    },
+    "bahloul-menu-50": {
+      "name": "سندويش لسان خروف",
+      "description": ""
+    },
+    "bahloul-menu-55": {
+      "name": "فول بالزيت",
+      "description": "فول وحمص مع ليمون وثوم وملح وزيت زيتون."
+    },
+    "bahloul-menu-56": {
+      "name": "فول باللبن",
+      "description": ""
+    },
+    "bahloul-menu-57": {
+      "name": "بطاطا",
+      "description": "مع سلطة وصوص الثوم."
+    },
+    "bahloul-menu-58": {
+      "name": "كبة مشوية عدد 1",
+      "description": ""
+    },
+    "bahloul-menu-59": {
+      "name": "كبة مقلية عدد 1",
+      "description": ""
+    },
+    "bahloul-menu-60": {
+      "name": "شوربة عدس",
+      "description": ""
+    },
+    "bahloul-menu-66": {
+      "name": "سلطة خضار",
+      "description": ""
+    },
+    "bahloul-menu-67": {
+      "name": "حمص",
+      "description": ""
+    },
+    "bahloul-menu-68": {
+      "name": "متبل",
+      "description": "باذنجان مشوي مهروس مع ليمون ولبن وطحينة وزيت زيتون."
+    },
+    "bahloul-menu-74": {
+      "name": "عيران – 0.25 لتر",
+      "description": ""
+    },
+    "bahloul-menu-75": {
+      "name": "ماء – 0.5 لتر",
+      "description": ""
+    },
+    "bahloul-menu-76": {
+      "name": "كوكاكولا – 0.33 لتر",
+      "description": ""
+    },
+    "bahloul-menu-77": {
+      "name": "فانتا – 0.33 لتر",
+      "description": ""
+    },
+    "bahloul-menu-78-sprite": {
+      "name": "سبرايت – 0.33 لتر",
+      "description": ""
+    },
+    "bahloul-menu-78-fritz": {
+      "name": "فريتز كولا – 0.33 لتر",
+      "description": ""
+    }
+  }
+}

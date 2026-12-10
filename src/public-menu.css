@@ -1,0 +1,48 @@
+.language-picker { display:flex; align-items:center; gap:3px; padding:4px; border:1px solid var(--border); background:var(--surface); border-radius:999px; }
+.locale-switch .language-picker button { display:flex; gap:5px; min-height:40px; padding:0 9px; background:transparent; box-shadow:none; border-radius:999px; color:var(--text); font-size:12px; font-weight:800; transition:background .2s,color .2s; }
+.language-picker img { width:22px; height:16px; object-fit:cover; border-radius:3px; box-shadow:0 0 0 1px #0001; }
+.locale-switch .language-picker button.selected { background:var(--accent); color:var(--button-text); }
+.language-picker button:focus-visible, .menu-card-interactive:focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
+.menu-card-interactive { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+[dir=rtl] .menu-shell { font-family:Tahoma,Arial,sans-serif; }
+[dir=rtl] .menu-card { text-align:right; }
+[dir=rtl] .menu-item-number { margin-left:0; margin-right:auto; }
+[dir=rtl] .phone-strip strong { display:block; direction:ltr; text-align:right; }
+[dir=rtl] .hero-controls { direction:rtl; }
+.item-detail-dialog { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:24px; border:0; background:transparent; overflow:auto; color:var(--text); overscroll-behavior:contain; }
+.item-detail-dialog[open] { display:grid; place-items:center; }
+.item-detail-dialog::backdrop { background:rgb(20 12 8 / .68); backdrop-filter:blur(7px); animation:item-backdrop-in .3s both; }
+.item-detail-dialog[data-closing=true]::backdrop { animation:item-backdrop-out .28s both; }
+.item-detail-panel { position:relative; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); width:min(900px,100%); max-height:calc(100dvh - 48px); overflow:auto; background:var(--surface); border:1px solid var(--border); border-radius:24px; box-shadow:0 24px 90px #0005; transform-origin:top left; overscroll-behavior:contain; }
+.item-detail-image { display:grid; place-items:center; background:var(--background); min-width:0; min-height:280px; }
+.item-detail-image img { display:block; width:100%; height:100%; max-height:650px; object-fit:contain; }
+.item-detail-image > span { padding:32px; color:var(--muted-text, #756a80); text-align:center; }
+.item-detail-content { padding:52px 28px 28px; align-self:center; min-width:0; }
+.item-detail-eyebrow { color:var(--primary); font-size:13px; font-weight:800; }
+.item-detail-content h2 { margin:12px 0 18px; font-size:clamp(24px,3vw,36px); line-height:1.35; overflow-wrap:anywhere; }
+.item-detail-description { margin:0 0 24px; line-height:1.9; color:var(--text); white-space:pre-line; }
+.item-detail-price { display:flex; justify-content:space-between; align-items:center; gap:20px; padding-top:20px; border-top:1px solid var(--border); }
+.item-detail-price strong { color:var(--primary); font-size:28px; white-space:nowrap; }
+.item-detail-size { display:flex; justify-content:space-between; gap:12px; margin-top:12px; }
+.item-detail-close { position:absolute; top:12px; right:12px; z-index:2; display:grid; place-items:center; width:42px; height:42px; padding:0; border:1px solid var(--border); border-radius:50%; color:var(--text); background:var(--surface); box-shadow:0 3px 12px #0002; }
+.item-detail-close:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+@keyframes item-backdrop-in { from { background:transparent; backdrop-filter:blur(0); } }
+@keyframes item-backdrop-out { to { background:transparent; backdrop-filter:blur(0); } }
+@media(max-width:600px) {
+  .top-nav { gap:6px; grid-template-columns:minmax(0,1fr) auto; }
+  .top-nav .nav-spacer { display:none; }
+  .top-nav .brand { min-width:0; text-align:start; }
+  .brand-wordmark { font-size:16px; }
+  .locale-switch { gap:4px; }
+  .locale-switch .language-picker button { min-height:38px; padding:0 6px; gap:4px; font-size:11px; }
+  .language-picker { padding:3px; gap:1px; }
+  .language-picker img { width:20px; height:14px; }
+  .item-detail-dialog { padding:14px; }
+  .item-detail-panel { grid-template-columns:minmax(0,1fr); max-height:calc(100dvh - 28px); border-radius:20px; }
+  .item-detail-image { min-height:180px; }
+  .item-detail-image img { max-height:46dvh; object-fit:contain; }
+  .item-detail-content { padding:22px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .language-picker button, .item-detail-dialog::backdrop, .item-detail-dialog[data-closing=true]::backdrop { animation:none; transition:none; }
+}

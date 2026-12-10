@@ -1,7 +1,7 @@
 /* global self, caches, fetch, URL, Response */
 
 const catalogOnly = new URL(self.location.href).searchParams.has('catalog-only');
-const CACHE_NAME = 'bahloul-grill-static-v15';
+const CACHE_NAME = 'bahloul-grill-static-v16';
 const CORE_ASSETS = [
   '/',
   '/brand/hero-albahloul.webp',
@@ -19,6 +19,7 @@ const CORE_ASSETS = [
   '/staff-notification-v2.mp3',
   '/flags/de.svg',
   '/flags/gb.svg',
+  '/flags/sy.svg',
 ];
 
 self.addEventListener('install', (event) => {

@@ -68,8 +68,8 @@ function ReviewCard({ review, verifiedLabel, duplicate = false }: { review: Cust
   );
 }
 
-export function ReviewsShowcase({ locale, visible }: { locale: Locale; visible: boolean }) {
-  const text = copy[locale];
+export function ReviewsShowcase({ locale, visible, arabic = false }: { locale: Locale; visible: boolean; arabic?: boolean }) {
+  const text = arabic ? { ...copy.en, eyebrow: 'آراء ضيوفنا', title: 'ماذا يقول ضيوفنا؟', verified: 'طلب موثّق', pauseReviews: 'إيقاف حركة التقييمات', playReviews: 'استئناف حركة التقييمات' } : copy[locale];
   const [reviews, setReviews] = useState<CustomerReview[]>([]);
   const [paused, setPaused] = useState(false);
 
@@ -101,8 +101,8 @@ export function ReviewsShowcase({ locale, visible }: { locale: Locale; visible: 
   );
 }
 
-export function MenuFooter({ locale, copyright }: { locale: Locale; copyright: ThemeSettings['footerCopyright'] }) {
-  return <footer className="menu-footer"><p>{copyright[locale]}</p></footer>;
+export function MenuFooter({ locale, copyright, arabic = false }: { locale: Locale; copyright: ThemeSettings['footerCopyright']; arabic?: boolean }) {
+  return <footer className="menu-footer"><p>{arabic ? `© ${new Date().getFullYear()} مطعم البهلول. جميع الحقوق محفوظة.` : copyright[locale]}</p></footer>;
 }
 
 export function ReviewsManager({ locale, theme, onThemeChange }: {

@@ -1,5 +1,8 @@
 import { MenuQrCode } from './MenuQrCode';
 import { menuItemNumber } from './bahloulMenu';
+import { arabicMenuItems, arabicCategories, menuText, type MenuLocale } from './publicMenu';
+import { LanguagePicker } from './LanguagePicker';
+import { MenuItemDialog } from './MenuItemDialog';
 import { eveningContact, getContactShift } from './contactShifts';
 import LoaderScreen from './LoaderScreen';
 import { catalogOnly } from './features';
@@ -330,15 +333,21 @@ function AppContent() {
   const [requestedView, setView] = useState<View>('menu');
   const view = catalogOnly && (requestedView === 'staff' || requestedView === 'cashier') ? 'menu' : requestedView;
   const [showLoader, setShowLoader] = useState(true);
-  const [locale, setLocale] = useState<Locale>(() => loadStored<unknown>('bahloul-grill.locale', 'de') === 'en' ? 'en' : 'de');
+  const [menuLocale, setMenuLocale] = useState<MenuLocale>(() => {
+    const stored = loadStored<unknown>('bahloul-grill.locale', 'de');
+    return stored === 'en' || stored === 'ar' ? stored : 'de';
+  });
+  const locale: Locale = menuLocale === 'ar' ? 'en' : menuLocale;
+  const setLocale = (value: Locale) => setMenuLocale(value);
   useEffect(() => {
-    document.documentElement.lang = locale;
+    document.documentElement.lang = view === 'menu' ? menuLocale : locale;
+    document.documentElement.dir = view === 'menu' && menuLocale === 'ar' ? 'rtl' : 'ltr';
     try {
-      saveStored('bahloul-grill.locale', locale);
+      saveStored('bahloul-grill.locale', menuLocale);
     } catch {
       // Language switching remains available when browser storage is disabled.
     }
-  }, [locale]);
+  }, [locale, menuLocale, view]);
   const [layout, setLayout] = useState<MenuLayout>(() => normalizeLayout(loadStored(storageKeys.layout, 'grid')));
   const [items, setItems] = useState<MenuItem[]>(() => {
     const fallback = isSupabaseConfigured ? [] : seedItems;
@@ -1086,7 +1095,7 @@ function AppContent() {
           onDismiss={dismissInstallBanner}
         />
       )}
-      {view !== 'staff' && view !== 'cashier' && <TopNav setView={setView} locale={locale} setLocale={setLocale} theme={theme} authRole={authRole} onLogout={handleLogout} />}
+      {view !== 'staff' && view !== 'cashier' && <TopNav setView={setView} locale={menuLocale} setLocale={value => { setMenuLocale(value); setQuery(''); }} theme={theme} authRole={authRole} onLogout={handleLogout} />}
       {authRole && (loadError || saveMessage) && <div className="sync-message" role="status">{loadError || saveMessage}</div>}
       {authRole && !isSupabaseConfigured && <p className="form-error" role="alert">Supabase-Konfiguration fehlt. Bestellungen sind deaktiviert.</p>}
       {view === 'staff' && authRole === 'staff' && authProfile ? (
@@ -1116,9 +1125,10 @@ function AppContent() {
       ) : view === 'menu' ? (
         <MenuPage
           locale={locale}
+          menuLocale={menuLocale}
           layout={layout}
-          items={items}
-          categories={categories}
+          items={menuLocale === 'ar' ? arabicMenuItems(items) : items}
+          categories={menuLocale === 'ar' ? arabicCategories(categories) : categories}
           hours={hours}
           theme={theme}
           activeCategory={activeCategory}
@@ -1292,8 +1302,8 @@ function TopNav({
   onLogout,
 }: {
   setView: (view: View) => void;
-  locale: Locale;
-  setLocale: (locale: Locale) => void;
+  locale: MenuLocale;
+  setLocale: (locale: MenuLocale) => void;
   theme: ThemeSettings;
   authRole: UserRole | null;
   onLogout: () => void;
@@ -1304,23 +1314,10 @@ function TopNav({
         <BrandMark theme={theme} />
       </button>
       <div className="nav-spacer" />
-      <div className="locale-switch" aria-label={t(locale, 'languageSwitch')}>
-        <button
-          className={`language-toggle ${locale === 'en' ? 'is-en' : 'is-de'}`}
-          onClick={() => setLocale(locale === 'en' ? 'de' : 'en')}
-          aria-label={locale === 'de' ? 'Switch to English' : 'Zu Deutsch wechseln'}
-          title={locale === 'de' ? 'Switch to English' : 'Zu Deutsch wechseln'}
-        >
-          <span className="language-toggle-thumb" aria-hidden="true" />
-          <span className="language-flag language-flag-de" aria-hidden="true">
-            <img src="/flags/de.svg" alt="" />
-          </span>
-          <span className="language-flag language-flag-gb" aria-hidden="true">
-            <img src="/flags/gb.svg" alt="" />
-          </span>
-        </button>
+      <div className="locale-switch" aria-label={menuText(locale, 'languageSwitch')}>
+        <LanguagePicker locale={locale} onChange={setLocale} />
         {authRole ? (
-          <button className="icon-only-nav" onClick={onLogout} aria-label={t(locale, 'signOut')} title={t(locale, 'signOut')}>
+          <button className="icon-only-nav" onClick={onLogout} aria-label={menuText(locale, 'signOut')} title={menuText(locale, 'signOut')}>
             <LogOut size={18} />
           </button>
         ) : null}
@@ -1439,6 +1436,7 @@ function PasswordChangePage({ locale, theme, onComplete, onLogout }: { locale: L
 
 function MenuPage(props: {
   locale: Locale;
+  menuLocale: MenuLocale;
   layout: MenuLayout;
   items: MenuItem[];
   categories: Category[];
@@ -1465,6 +1463,9 @@ function MenuPage(props: {
   confirmTrackedOrderReceived: (rating: number | null, feedback: string) => Promise<void>;
   dismissTrackedOrder: () => void;
 }) {
+  const [detailItemId, setDetailItemId] = useState<string | null>(null);
+  const detailOrigin = useRef<HTMLElement | null>(null);
+  const detailItem = props.items.find(item => item.id === detailItemId);
   const [configuringItem,setConfiguringItem] = useState<MenuItem | null>(null);
   const requestAdd = (item:MenuItem) => activeOptionGroups(item).length ? setConfiguringItem(item) : props.addToCart(item);
   const filtered = useMemo(() => {
@@ -1522,21 +1523,21 @@ function MenuPage(props: {
           />
         </picture>
         <div className="hero-controls">
-          <span className="eyebrow">{today ? `${props.locale === 'de' ? 'Heute' : 'Today'} ${today.open}–${today.close}` : props.locale === 'de' ? 'Heute geschlossen' : 'Closed today'}</span>
+          <span className="eyebrow">{today ? <>{menuText(props.menuLocale, 'today')} <bdi dir="ltr">{today.open}–{today.close}</bdi></> : menuText(props.menuLocale, 'closedToday')}</span>
           <a href="#menu-list" className="primary-action">
-            {catalogOnly ? (props.locale === 'de' ? 'Speisekarte ansehen' : 'View menu') : t(props.locale, 'orderNow')}
+            {catalogOnly ? menuText(props.menuLocale, 'viewMenu') : menuText(props.menuLocale, 'orderNow')}
           </a>
         </div>
       </section>
 
-      <ContactStrip locale={props.locale} theme={props.theme} />
+      <ContactStrip locale={props.locale} menuLocale={props.menuLocale} theme={props.theme} />
 
-      <section className="restaurant-details" aria-label={props.locale === 'de' ? 'Adresse und Catering' : 'Address and catering'}>
+      <section className="restaurant-details" aria-label={props.menuLocale === 'ar' ? 'العنوان وخدمة المناسبات' : props.locale === 'de' ? 'Adresse und Catering' : 'Address and catering'}>
         <a href="https://www.google.com/maps/search/?api=1&query=Karl-Marx-Stra%C3%9Fe%20241%2C%2012057%20Berlin" target="_blank" rel="noreferrer">
           <MapPin size={20} aria-hidden="true" />
-          <span>Karl-Marx-Straße 241, 12057 Berlin</span>
+          <span dir="ltr">Karl-Marx-Straße 241, 12057 Berlin</span>
         </a>
-        <p><ChefHat size={20} aria-hidden="true" /><span>{props.locale === 'de' ? 'Catering-Service für alle Anlässe' : 'Catering for all occasions'}</span></p>
+        <p><ChefHat size={20} aria-hidden="true" /><span>{menuText(props.menuLocale, 'catering')}</span></p>
       </section>
 
       {!catalogOnly && !props.notificationsEnabled && !props.notificationPromptDismissed && !props.trackedOrder && (
@@ -1549,13 +1550,13 @@ function MenuPage(props: {
       <section className="menu-tools">
         <label className="search-box">
           <Search size={18} />
-          <input value={props.query} onChange={(event) => props.setQuery(event.target.value)} placeholder={t(props.locale, 'search')} />
+          <input value={props.query} onChange={(event) => props.setQuery(event.target.value)} placeholder={menuText(props.menuLocale, 'search')} />
         </label>
       </section>
 
-      <section className="category-rail" aria-label={t(props.locale, 'categories')}>
+      <section className="category-rail" aria-label={menuText(props.menuLocale, 'categories')}>
         <button className={props.activeCategory === 'all' ? 'active' : ''} onClick={() => props.setActiveCategory('all')}>
-          {t(props.locale, 'all')}
+          {menuText(props.menuLocale, 'all')}
         </button>
         {props.categories
           .slice()
@@ -1572,12 +1573,12 @@ function MenuPage(props: {
       <div className="menu-content single-column">
         <section id="menu-list" className={`items ${props.layout}`}>
           {visibleMenuItems.map((item) => (
-            <MenuCard key={item.id} item={item} locale={props.locale} layout={props.layout} onAdd={catalogOnly ? undefined : requestAdd} />
+            <MenuCard key={item.id} menuLocale={props.menuLocale} onOpen={(element) => { detailOrigin.current = element; setDetailItemId(item.id); }} item={item} locale={props.locale} layout={props.layout} onAdd={catalogOnly ? undefined : requestAdd} />
           ))}
         </section>
       </div>
-      <ReviewsShowcase locale={props.locale} visible={props.theme.reviewsVisible} />
-      <MenuFooter locale={props.locale} copyright={props.theme.footerCopyright} />
+      <ReviewsShowcase locale={props.locale} arabic={props.menuLocale === 'ar'} visible={props.theme.reviewsVisible} />
+      <MenuFooter locale={props.locale} arabic={props.menuLocale === 'ar'} copyright={props.theme.footerCopyright} />
       {!catalogOnly && <CartPanel
         locale={props.locale}
         cart={props.cart}
@@ -1602,11 +1603,12 @@ function MenuPage(props: {
         />
       )}
       {!catalogOnly && configuringItem && <ProductOptionsDialog item={configuringItem} locale={props.locale} onClose={() => setConfiguringItem(null)} onConfirm={(selections) => { props.addToCart(configuringItem,selections); setConfiguringItem(null); }} />}
+      {detailItem && <MenuItemDialog item={detailItem} locale={props.locale} menuLocale={props.menuLocale} origin={detailOrigin.current} onClose={() => setDetailItemId(null)} />}
     </main>
   );
 }
 
-function ContactStrip({ locale, theme }: { locale: Locale; theme: ThemeSettings }) {
+function ContactStrip({ locale, theme, menuLocale = locale }: { menuLocale?: MenuLocale; locale: Locale; theme: ThemeSettings }) {
   const [socialOpen, setSocialOpen] = useState(false);
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
@@ -1637,7 +1639,7 @@ function ContactStrip({ locale, theme }: { locale: Locale; theme: ThemeSettings 
   if (!activeLinks.length && !hasPhone) return null;
 
   return (
-    <section className="contact-strip" aria-label={t(locale, 'contactAndSocial')}>
+    <section className="contact-strip" aria-label={menuText(menuLocale, 'contactAndSocial')}>
       {activeLinks.length ? (
         <button type="button" className="social-trigger" onClick={() => setSocialOpen(true)}>
           <span className="social-mini-icons" aria-hidden="true">
@@ -1646,8 +1648,8 @@ function ContactStrip({ locale, theme }: { locale: Locale; theme: ThemeSettings 
             ))}
           </span>
           <span>
-            <strong>{t(locale, 'socialMedia')}</strong>
-            <small>{activeLinks.length} {t(locale, 'links')}</small>
+            <strong>{menuText(menuLocale, 'socialMedia')}</strong>
+            <small>{activeLinks.length} {menuText(menuLocale, 'links')}</small>
           </span>
         </button>
       ) : null}
@@ -1655,40 +1657,40 @@ function ContactStrip({ locale, theme }: { locale: Locale; theme: ThemeSettings 
       {hasPhone ? (
         <div className="phone-strip" aria-live="polite">
           <span>
-            <strong>{shift === 'closed' ? (locale === 'de' ? 'Kontakt ab 10:00 Uhr' : 'Contact from 10:00') : displayPhone}</strong>
+            <strong>{shift === 'closed' ? menuText(menuLocale, 'contactFrom') : displayPhone}</strong>
             <small>{shift === 'closed'
-              ? (locale === 'de' ? 'Telefon & WhatsApp · Berliner Zeit' : 'Phone & WhatsApp · Berlin time')
+              ? menuText(menuLocale, 'berlinTime')
               : shift === 'morning'
-                ? (locale === 'de' ? 'Frühschicht · 10:00–16:00' : 'Morning shift · 10:00–16:00')
-                : (locale === 'de' ? 'Abendschicht · 16:00–00:00' : 'Evening shift · 16:00–00:00')}</small>
+                ? <>{menuText(menuLocale, 'morningShift')} · <bdi dir="ltr">10:00–16:00</bdi></>
+                : <>{menuText(menuLocale, 'eveningShift')} · <bdi dir="ltr">16:00–00:00</bdi></>}</small>
           </span>
           {shift !== 'closed' && <div>
-            <a className="contact-icon-button" href={callHref} aria-label={t(locale, 'callRestaurant')}>
+            <a className="contact-icon-button" href={callHref} aria-label={menuText(menuLocale, 'callRestaurant')}>
               <PhoneCall size={18} />
             </a>
-            <a className="contact-icon-button whatsapp" href={whatsappHref} target="_blank" rel="noreferrer" aria-label={t(locale, 'openWhatsapp')}>
+            <a className="contact-icon-button whatsapp" href={whatsappHref} target="_blank" rel="noreferrer" aria-label={menuText(menuLocale, 'openWhatsapp')}>
               <img src="/social-icons/whatsapp.svg" alt="" aria-hidden="true" />
             </a>
           </div>}
         </div>
       ) : null}
 
-      {socialOpen && <SocialLinksModal locale={locale} links={activeLinks} onClose={() => setSocialOpen(false)} />}
+      {socialOpen && <SocialLinksModal locale={locale} menuLocale={menuLocale} links={activeLinks} onClose={() => setSocialOpen(false)} />}
     </section>
   );
 }
 
-function SocialLinksModal({ locale, links, onClose }: { locale: Locale; links: SocialLink[]; onClose: () => void }) {
+function SocialLinksModal({ locale, links, onClose, menuLocale = locale }: { menuLocale?: MenuLocale; locale: Locale; links: SocialLink[]; onClose: () => void }) {
   return (
     <div className="modal-overlay" role="presentation" onClick={onClose}>
-      <article className="social-modal-card animated-panel" role="dialog" aria-modal="true" aria-label={t(locale, 'socialLinks')} onClick={(event) => event.stopPropagation()}>
+      <article className="social-modal-card animated-panel" role="dialog" aria-modal="true" aria-label={menuText(menuLocale, 'socialLinks')} onClick={(event) => event.stopPropagation()}>
         <div className="section-head">
           <div>
-            <span className="eyebrow dark">{t(locale, 'socialMedia')}</span>
-            <h2>{t(locale, 'socialLinks')}</h2>
-            <p className="muted">{t(locale, 'socialLinksCopy')}</p>
+            <span className="eyebrow dark">{menuText(menuLocale, 'socialMedia')}</span>
+            <h2>{menuText(menuLocale, 'socialLinks')}</h2>
+            <p className="muted">{menuText(menuLocale, 'socialLinksCopy')}</p>
           </div>
-          <button type="button" className="ghost-icon dark" onClick={onClose} aria-label={t(locale, 'close')}>
+          <button type="button" className="ghost-icon dark" onClick={onClose} aria-label={menuText(menuLocale, 'close')}>
             x
           </button>
         </div>
@@ -1868,20 +1870,20 @@ function OfferDetailsModal({
   );
 }
 
-function MenuCard({ item, locale, layout, onAdd }: { item: MenuItem; locale: Locale; layout: MenuLayout; onAdd?: (item: MenuItem) => void }) {
+function MenuCard({ item, locale, menuLocale, layout, onAdd, onOpen }: { item: MenuItem; locale: Locale; menuLocale: MenuLocale; layout: MenuLayout; onAdd?: (item: MenuItem) => void; onOpen: (element: HTMLElement) => void }) {
   const customizable = Boolean(onAdd) && activeOptionGroups(item).length > 0;
   return (
-    <article className={`menu-card ${layout}`}>
+    <article className={`menu-card menu-card-interactive ${layout}`} tabIndex={0} role="button" aria-haspopup="dialog" aria-label={`${item.name[locale]} — ${menuText(menuLocale, 'details')}`} onClick={event => onOpen(event.currentTarget)} onKeyDown={event => { if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); onOpen(event.currentTarget); } }}>
       <div className={`food-art ${item.imageStyle} ${item.imageUrl ? 'has-image' : ''}`}>
         {item.imageUrl && <img src={item.imageUrl} alt={item.name[locale]} loading="lazy" decoding="async" onError={hideBrokenMenuImage} />}
         {item.badge && <span>{item.badge[locale]}</span>}
       </div>
       <div className="menu-card-body">
-        <h3 className="menu-item-title"><span className="menu-item-name">{item.name[locale]}</span><span className="menu-item-number" aria-label={`${locale === 'de' ? 'Artikelnummer' : 'Item number'} ${menuItemNumber(item)}`}>{menuItemNumber(item)}</span></h3>
+        <h3 className="menu-item-title"><span className="menu-item-name">{item.name[locale]}</span><span className="menu-item-number" aria-label={`${menuText(menuLocale, 'itemNumber')} ${menuItemNumber(item)}`}>{menuItemNumber(item)}</span></h3>
         <p>{itemDescription(item, locale)}</p>
         <div className="card-footer">
           <strong>{customizable && <small>{locale === 'de' ? 'Ab ' : 'From '}</small>}{currency.format(item.price)}</strong>
-          {onAdd && <button aria-label={`${t(locale, 'addToCart')} ${item.name[locale]}`} onClick={() => onAdd(item)}>
+          {onAdd && <button aria-label={`${t(locale, 'addToCart')} ${item.name[locale]}`} onClick={event => { event.stopPropagation(); onAdd(item); }}>
             {customizable ? <ChevronRight size={18} /> : <Plus size={18} />}
           </button>}
         </div>
