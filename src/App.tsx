@@ -688,6 +688,8 @@ function AppContent() {
     if (!isTouchDevice) return;
 
     const onTouchStart = (event: TouchEvent) => {
+      touchStartY.current = null;
+      if (document.querySelector('dialog[open]')) return;
       if (window.scrollY <= 0) {
         touchStartY.current = event.touches[0]?.clientY ?? null;
       }
