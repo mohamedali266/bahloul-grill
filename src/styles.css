@@ -858,6 +858,15 @@ button {
   object-fit: cover;
 }
 
+.food-art.catalog-clean {
+  background: #fff6e9;
+}
+
+.food-art.catalog-clean img {
+  object-fit: contain;
+  padding: 6px;
+}
+
 .food-art.has-image::before,
 .food-art.has-image::after {
   display: none;

@@ -199,10 +199,10 @@
         "en": "Minced lamb skewers with hummus, salad, grilled tomato, onion, bread and fries."
       },
       "price": 15,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 9,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/lamb-kofta.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-clean/lamb-kofta-v1.webp"
     },
     {
       "id": "bahloul-menu-17",
