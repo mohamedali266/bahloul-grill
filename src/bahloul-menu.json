@@ -64,10 +64,10 @@
         "en": "Lamb with hummus, aubergine purée, salad, grilled tomato, onion and bread."
       },
       "price": 60,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 1,
-      "imageUrl": "/menu-images/bahloul/refresh-20261205/lamb-skewers-kilo.webp"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-01.webp"
     },
     {
       "id": "bahloul-menu-02",
@@ -81,10 +81,10 @@
         "en": "Minced lamb skewers with hummus, salad, grilled tomato, onion, bread and fries."
       },
       "price": 50,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 2,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/lamb-kofta-kilo.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-02.webp"
     },
     {
       "id": "bahloul-menu-03",
@@ -98,10 +98,10 @@
         "en": "Lamb, chicken and minced meat skewers with hummus, salad, grilled tomato, onion, bread and fries."
       },
       "price": 55,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 3,
-      "imageUrl": "/menu-images/bahloul/refresh-20261205/mixed-grill-kilo.webp"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-03.webp"
     },
     {
       "id": "bahloul-menu-04",
@@ -115,10 +115,10 @@
         "en": "Minced chicken with hummus, salad, grilled tomato, onion, bread and fries."
       },
       "price": 40,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 4,
-      "imageUrl": "/menu-images/bahloul/refresh-20261209/chicken-kofta-kilo.webp"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-04.webp"
     },
     {
       "id": "bahloul-menu-05",
@@ -148,10 +148,10 @@
         "en": ""
       },
       "price": 55,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 6,
-      "imageUrl": "/menu-images/bahloul/refresh-20261205/mixed-kofta-kilo.webp"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-06.webp"
     },
     {
       "id": "bahloul-menu-07",
@@ -165,10 +165,10 @@
         "en": ""
       },
       "price": 40,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 7,
-      "imageUrl": "/menu-images/bahloul/refresh-20261205/chicken-wings-kilo.webp"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-07.webp"
     },
     {
       "id": "bahloul-menu-15",
@@ -182,10 +182,10 @@
         "en": "Lamb with hummus, aubergine purée, salad, grilled tomato, onion, bread and fries."
       },
       "price": 16,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 8,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/lamb-skewers.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-15.webp"
     },
     {
       "id": "bahloul-menu-16",
@@ -202,7 +202,7 @@
       "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 9,
-      "imageUrl": "/menu-images/bahloul/catalog-clean/lamb-kofta-v1.webp"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-16.webp"
     },
     {
       "id": "bahloul-menu-17",
@@ -216,10 +216,10 @@
         "en": "Lamb, chicken and minced meat skewers with hummus, salad, grilled tomato, onion, bread and fries."
       },
       "price": 16,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 10,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/mixed-grill.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-17.webp"
     },
     {
       "id": "bahloul-menu-18",
@@ -233,10 +233,10 @@
         "en": "Minced chicken, salad, grilled tomato, onion, bread and fries."
       },
       "price": 14,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 11,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/chicken-kofta.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-18.webp"
     },
     {
       "id": "bahloul-menu-19",
@@ -250,10 +250,10 @@
         "en": "Chicken skewers with cabbage salad, garlic paste, grilled tomato, bread and fries."
       },
       "price": 14,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 12,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/shish-tawook.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-19.webp"
     },
     {
       "id": "bahloul-menu-20",
@@ -267,10 +267,10 @@
         "en": ""
       },
       "price": 16,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 13,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/lamb-skewers-and-kofta.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-20.webp"
     },
     {
       "id": "bahloul-menu-21",
@@ -284,10 +284,10 @@
         "en": "With bread and fries."
       },
       "price": 15,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 14,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/grilled-lamb-liver.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-21.webp"
     },
     {
       "id": "bahloul-menu-22",
@@ -301,10 +301,10 @@
         "en": ""
       },
       "price": 15,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 15,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/fried-lamb-liver.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-22.webp"
     },
     {
       "id": "bahloul-menu-23",
@@ -318,10 +318,10 @@
         "en": ""
       },
       "price": 14,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 16,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/chicken-wings.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-23.webp"
     },
     {
       "id": "bahloul-menu-24",
@@ -335,10 +335,10 @@
         "en": "Fried chickpea balls with hummus, salad and sauce, served with bread and fries."
       },
       "price": 7,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 17,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/falafel-plate.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-24.webp"
     },
     {
       "id": "bahloul-menu-25",
@@ -352,10 +352,10 @@
         "en": "Assorted fried vegetables with salad and sauce, served with bread and fries."
       },
       "price": 8,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 18,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/fried-vegetables.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-25.webp"
     },
     {
       "id": "bahloul-menu-26",
@@ -369,10 +369,10 @@
         "en": "Assorted fried vegetables, halloumi and falafel with salad and sauce, served with bread and fries."
       },
       "price": 10,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 19,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/mixed-vegetables.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-26.webp"
     },
     {
       "id": "bahloul-menu-27",
@@ -386,10 +386,10 @@
         "en": "Fried cheese with salad and sauce, served with bread and fries."
       },
       "price": 7.5,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 20,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/halloumi-plate.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-27.webp"
     },
     {
       "id": "bahloul-menu-29",
@@ -403,10 +403,10 @@
         "en": "With salad and sauce, served with bread and fries."
       },
       "price": 18,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 21,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204-extra/lamb-head.webp"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-29.webp"
     },
     {
       "id": "bahloul-menu-30",
@@ -436,10 +436,10 @@
         "en": "With salad and sauce, served with bread and fries."
       },
       "price": 17,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 23,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/stuffed-intestines.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-31.webp"
     },
     {
       "id": "bahloul-menu-32",
@@ -453,10 +453,10 @@
         "en": ""
       },
       "price": 17,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 24,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/bone-marrow.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-32.webp"
     },
     {
       "id": "bahloul-menu-34",
@@ -470,10 +470,10 @@
         "en": "Grilled lamb hearts, lamb liver and sheep testicles, served with salad, sauce and fries."
       },
       "price": 17,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 25,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/bahloul-royal.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-34.webp"
     },
     {
       "id": "bahloul-menu-35",
@@ -487,10 +487,10 @@
         "en": ""
       },
       "price": 17,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 26,
-      "imageUrl": "/menu-images/bahloul/rice-with-meat.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-35.webp"
     },
     {
       "id": "bahloul-menu-39",
@@ -504,10 +504,10 @@
         "en": "One lamb skewer with hummus, aubergine purée, salad, grilled tomato and onion."
       },
       "price": 7,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 27,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/lamb-skewer-sandwich.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-39.webp"
     },
     {
       "id": "bahloul-menu-40",
@@ -521,10 +521,10 @@
         "en": "Two minced lamb skewers with hummus and salad."
       },
       "price": 7,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 28,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/lamb-kofta-sandwich.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-40.webp"
     },
     {
       "id": "bahloul-menu-41",
@@ -538,10 +538,10 @@
         "en": "Two minced chicken skewers with hummus and salad."
       },
       "price": 6,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 29,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/chicken-kofta-sandwich.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-41.webp"
     },
     {
       "id": "bahloul-menu-42",
@@ -555,10 +555,10 @@
         "en": "Chicken skewer with cabbage salad, mayonnaise, garlic paste and grilled tomato."
       },
       "price": 6,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 30,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/shish-tawook-sandwich.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-42.webp"
     },
     {
       "id": "bahloul-menu-43",
@@ -572,10 +572,10 @@
         "en": ""
       },
       "price": 7,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 31,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204-extra/lamb-liver-sandwich.webp"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-43.webp"
     },
     {
       "id": "bahloul-menu-44",
@@ -589,10 +589,10 @@
         "en": "Fried chickpea balls with salad and sauce."
       },
       "price": 4,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 32,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/falafel-sandwich.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-44.webp"
     },
     {
       "id": "bahloul-menu-45",
@@ -606,10 +606,10 @@
         "en": "Assorted fried vegetables with salad and sauce."
       },
       "price": 4,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 33,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/fried-vegetable-sandwich.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-45.webp"
     },
     {
       "id": "bahloul-menu-47",
@@ -623,10 +623,10 @@
         "en": "Fried cheese with salad and sauce."
       },
       "price": 4,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 34,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/halloumi-sandwich.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-47.webp"
     },
     {
       "id": "bahloul-menu-48",
@@ -640,10 +640,10 @@
         "en": "Fries, salad and garlic sauce."
       },
       "price": 4,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 35,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204-extra/fries-sandwich.webp"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-48.webp"
     },
     {
       "id": "bahloul-menu-49",
@@ -657,10 +657,10 @@
         "en": ""
       },
       "price": 8,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 36,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204-extra/lamb-head-sandwich.webp"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-49.webp"
     },
     {
       "id": "bahloul-menu-50",
@@ -674,10 +674,10 @@
         "en": ""
       },
       "price": 7,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 37,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204-extra/lamb-tongue-sandwich.webp"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-50.webp"
     },
     {
       "id": "bahloul-menu-55",
@@ -691,10 +691,10 @@
         "en": "Fava beans and chickpeas with lemon, garlic, salt and olive oil."
       },
       "price": 6,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 38,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/foul-with-oil.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-55.webp"
     },
     {
       "id": "bahloul-menu-56",
@@ -708,10 +708,10 @@
         "en": ""
       },
       "price": 6,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 39,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/foul-with-yoghurt.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-56.webp"
     },
     {
       "id": "bahloul-menu-57",
@@ -725,10 +725,10 @@
         "en": "Salad and garlic sauce."
       },
       "price": 4,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 40,
-      "imageUrl": "/menu-images/bahloul/refresh-20261205/fries-plate.webp"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-57.webp"
     },
     {
       "id": "bahloul-menu-58",
@@ -742,9 +742,10 @@
         "en": ""
       },
       "price": 3,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
-      "sortOrder": 41
+      "sortOrder": 41,
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-58.webp"
     },
     {
       "id": "bahloul-menu-59",
@@ -758,9 +759,10 @@
         "en": ""
       },
       "price": 2.5,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
-      "sortOrder": 42
+      "sortOrder": 42,
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-59.webp"
     },
     {
       "id": "bahloul-menu-60",
@@ -774,10 +776,10 @@
         "en": ""
       },
       "price": 4,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 43,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/lentil-soup.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-60.webp"
     },
     {
       "id": "bahloul-menu-66",
@@ -791,10 +793,10 @@
         "en": ""
       },
       "price": 6,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 44,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/mixed-salad.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-66.webp"
     },
     {
       "id": "bahloul-menu-67",
@@ -808,10 +810,10 @@
         "en": ""
       },
       "price": 6,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 45,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/hummus.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-67.webp"
     },
     {
       "id": "bahloul-menu-68",
@@ -825,10 +827,10 @@
         "en": "Grilled aubergine purée with lemon, yoghurt, sesame paste and olive oil."
       },
       "price": 6,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 46,
-      "imageUrl": "/menu-images/bahloul/mutabal.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-68.webp"
     },
     {
       "id": "bahloul-menu-74",
@@ -842,10 +844,10 @@
         "en": ""
       },
       "price": 1.5,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 47,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/ayran.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-74.webp"
     },
     {
       "id": "bahloul-menu-75",
@@ -859,10 +861,10 @@
         "en": ""
       },
       "price": 1.5,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 48,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/water.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-75.webp"
     },
     {
       "id": "bahloul-menu-76",
@@ -876,10 +878,10 @@
         "en": ""
       },
       "price": 2,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 49,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/coca-cola.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-76.webp"
     },
     {
       "id": "bahloul-menu-77",
@@ -893,10 +895,10 @@
         "en": ""
       },
       "price": 2,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 50,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/fanta.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-77.webp"
     },
     {
       "id": "bahloul-menu-78-sprite",
@@ -910,10 +912,10 @@
         "en": ""
       },
       "price": 2,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 51,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/sprite.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-78-sprite.webp"
     },
     {
       "id": "bahloul-menu-78-fritz",
@@ -927,10 +929,10 @@
         "en": ""
       },
       "price": 2.5,
-      "imageStyle": "grill",
+      "imageStyle": "catalog-clean",
       "available": true,
       "sortOrder": 52,
-      "imageUrl": "/menu-images/bahloul/refresh-20261204/fritz-cola.jpg"
+      "imageUrl": "/menu-images/bahloul/catalog-20261214/bahloul-menu-78-fritz.webp"
     }
   ]
 }

@@ -1,5 +1,6 @@
 import { MenuQrCode } from './MenuQrCode';
 import { menuItemNumber } from './bahloulMenu';
+import { menuImageSrcSet } from './menuImages';
 import { arabicMenuItems, arabicCategories, menuText, type MenuLocale } from './publicMenu';
 import { LanguagePicker } from './LanguagePicker';
 import { MenuItemDialog } from './MenuItemDialog';
@@ -1877,7 +1878,7 @@ function MenuCard({ item, locale, menuLocale, layout, onAdd, onOpen }: { item: M
   return (
     <article className={`menu-card menu-card-interactive ${layout}`} tabIndex={0} role="button" aria-haspopup="dialog" aria-label={`${item.name[locale]} — ${menuText(menuLocale, 'details')}`} onClick={event => onOpen(event.currentTarget)} onKeyDown={event => { if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); onOpen(event.currentTarget); } }}>
       <div className={`food-art ${item.imageStyle} ${item.imageUrl ? 'has-image' : ''}`}>
-        {item.imageUrl && <img src={item.imageUrl} alt={item.name[locale]} loading="lazy" decoding="async" onError={hideBrokenMenuImage} />}
+        {item.imageUrl && <img src={item.imageUrl} srcSet={menuImageSrcSet(item.imageUrl)} sizes={layout === 'list' ? '180px' : '(max-width: 760px) 50vw, (max-width: 1080px) 33vw, 20vw'} alt={item.name[locale]} loading="lazy" decoding="async" onError={hideBrokenMenuImage} />}
         {item.badge && <span>{item.badge[locale]}</span>}
       </div>
       <div className="menu-card-body">
